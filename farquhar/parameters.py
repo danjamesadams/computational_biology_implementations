@@ -27,6 +27,6 @@ class EnzymeParameters:
 
     Kc: Quantity
     Ko: Quantity
-    Kr: Quantity
+    Kprimer: Quantity
     Vcmax: Quantity
     Vomax: Quantity
