@@ -10,3 +10,23 @@ class AssimilationRates:
     Vc: Quantity
     Vo: Quantity
     Rd: Quantity
+
+
+@dataclass(frozen=True)
+class Conditions:
+    """Environmental parameters that affect carboxylation and oxygenation velocities."""
+
+    C: Quantity
+    O: Quantity
+    R: Quantity
+
+
+@dataclass(frozen=True)
+class EnzymeParameters:
+    """Internal leaf properties required to calculate carboxylation and oxygenation velocities"""
+
+    Kc: Quantity
+    Ko: Quantity
+    Kr: Quantity
+    Vcmax: Quantity
+    Vomax: Quantity
