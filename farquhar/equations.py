@@ -13,7 +13,7 @@ def carboxylation_velocity(conditions: Conditions, enzyme: EnzymeParameters) -> 
     return (
             enzyme.Vcmax *
             (conditions.C / (conditions.C + (enzyme.Kc * (1 + conditions.O / enzyme.Ko)))) *
-            (conditions.R / (conditions.R + enzyme.Kprimer))
+            (conditions.R / (conditions.R + enzyme.Kprimer))  # Could pull this out for eqs 2 and 3 if useful?
     )
 
 
@@ -25,3 +25,9 @@ def oxygenation_velocity(conditions: Conditions, enzyme: EnzymeParameters) -> fl
             (conditions.O / (conditions.O + (enzyme.Ko * (1 + conditions.C / enzyme.Kc)))) *
             (conditions.R / (conditions.R + enzyme.Kprimer))
     )
+
+
+# Equation 4
+def oxygenation_to_carboxylation_ratio(conditions: Conditions, enzyme: EnzymeParameters) -> float:
+    """Equation 3, Farquhar et al. (1980)"""
+    return oxygenation_velocity(conditions, enzyme) / carboxylation_velocity(conditions, enzyme)
