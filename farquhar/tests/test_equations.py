@@ -80,5 +80,33 @@ def test_oxygenase_velocity_with_arbitrary_values() -> None:
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
 
+# Equation 4
+def test_ratio_with_arbitrary_values() -> None:
+    """Check that dividing an oxygenation velocity by carboxylation velocity returns a (dimensionless) ratio."""
+    conditions = Conditions(
+        C=Q_(5, MICROBAR),
+        O=Q_(2.5, MILLIBAR),
+        R=Q_(5, DIMENSIONLESS),
+    )
+    enzyme = EnzymeParameters(
+        Kc=Q_(5, MICROBAR),
+        Ko=Q_(5, MILLIBAR),
+        Kprimer=Q_(5, DIMENSIONLESS),
+        Vcmax=Q_(6, MICROMOLE_FLUX),
+        Vomax=Q_(6, MICROMOLE_FLUX),
+    )
+
+    ratio = oxygenation_to_carboxylation_ratio(conditions, enzyme)
+
+    assert ratio == 0.5
+    assert ratio.check(DIMENSIONLESS)
+
+    # Also check that the actual ratio function works by manually recreating
+    oxygenation = oxygenation_velocity(conditions, enzyme)
+    carboxylation = carboxylation_velocity(conditions, enzyme)
+    manual_ratio = oxygenation / carboxylation
+
+    assert ratio == manual_ratio
+
 if __name__ == '__main__':
     pytest.main([__file__])
