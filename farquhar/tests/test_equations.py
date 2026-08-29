@@ -102,10 +102,10 @@ def test_ratio_with_arbitrary_values() -> None:
         Vomax=Q_(6, MICROMOLE_FLUX),
     )
 
-    ratio = oxygenation_to_carboxylation_ratio(conditions, enzyme)
+    result = oxygenation_to_carboxylation_ratio(conditions, enzyme)
 
-    assert ratio == 0.5
-    assert ratio.check(DIMENSIONLESS)
+    assert result == 0.5
+    assert result.check(DIMENSIONLESS)
 
     # Also check that the actual ratio function works by manually recreating
     oxygenation = oxygenation_velocity(conditions, enzyme)
@@ -113,6 +113,8 @@ def test_ratio_with_arbitrary_values() -> None:
     manual_ratio = oxygenation / carboxylation
 
     assert ratio == manual_ratio
+    assert result == manual_ratio
+
 
 if __name__ == '__main__':
     pytest.main([__file__])
