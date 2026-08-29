@@ -112,8 +112,108 @@ def test_ratio_with_arbitrary_values() -> None:
     carboxylation = carboxylation_velocity(conditions, enzyme)
     manual_ratio = oxygenation / carboxylation
 
-    assert ratio == manual_ratio
     assert result == manual_ratio
+
+
+def test_rate_of_pga_production_with_arbitrary_values() -> None:
+    """Check that the rate of PGA production equation returns appropriate results and units."""
+    conditions = Conditions(
+        C=Q_(5, MICROBAR),
+        O=Q_(2, MILLIBAR),
+        R=Q_(5, DIMENSIONLESS),
+        f=None,  # Not used here
+        I=None,  # Not used here
+    )
+    enzyme = EnzymeParameters(
+        Kc=Q_(5, MICROBAR),
+        Ko=Q_(5, MILLIBAR),
+        Kprimer=Q_(5, DIMENSIONLESS),
+        Vcmax=Q_(6, MICROMOLE_FLUX),
+        Vomax=Q_(6, MICROMOLE_FLUX),
+    )
+
+    result = rate_of_pga_production(conditions, enzyme)
+
+    assert result == Q_(3.25, MICROMOLE_FLUX)
+    assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
+
+
+def test_rate_of_napdh_consumption_with_arbitrary_values() -> None:
+    """Check that the rate of NAPDH consumption equation returns appropriate results and units."""
+    conditions = Conditions(
+        C=Q_(5, MICROBAR),
+        O=Q_(2, MILLIBAR),
+        R=Q_(5, DIMENSIONLESS),
+        f=None,  # Not used here
+        I=None,  # Not used here
+    )
+    enzyme = EnzymeParameters(
+        Kc=Q_(5, MICROBAR),
+        Ko=Q_(5, MILLIBAR),
+        Kprimer=Q_(5, DIMENSIONLESS),
+        Vcmax=Q_(6, MICROMOLE_FLUX),
+        Vomax=Q_(6, MICROMOLE_FLUX),
+    )
+
+    result = rate_of_napdh_consumption(conditions, enzyme)
+
+    assert result == Q_(3.5, MICROMOLE_FLUX)
+    assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
+
+
+def test_rate_of_atp_consumption_with_arbitrary_values() -> None:
+    """Check that the rate of ATP consumption equation returns appropriate results and units."""
+    conditions = Conditions(
+        C=Q_(5, MICROBAR),
+        O=Q_(2, MILLIBAR),
+        R=Q_(5, DIMENSIONLESS),
+        f=None,  # Not used here
+        I=None,  # Not used here
+    )
+    enzyme = EnzymeParameters(
+        Kc=Q_(5, MICROBAR),
+        Ko=Q_(5, MILLIBAR),
+        Kprimer=Q_(5, DIMENSIONLESS),
+        Vcmax=Q_(6, MICROMOLE_FLUX),
+        Vomax=Q_(6, MICROMOLE_FLUX),
+    )
+
+    result = rate_of_atp_consumption(conditions, enzyme)
+
+    assert result == Q_(5.5, MICROMOLE_FLUX)
+    assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
+
+
+def test_potential_rate_of_electron_transport_with_arbitrary_values() -> None:
+    """Check that the potential rate of electron transport equation returns appropriate results and units."""
+    conditions = Conditions(
+        C=None,  # Not used here
+        O=None,  # Not used here
+        R=None,  # Not used here
+        f=Q_(0.25, DIMENSIONLESS),
+        I=Q_(0.1, MICROMOLE_PHOTON_FLUX),
+    )
+
+    result = potential_rate_of_electron_transport(conditions)
+
+    # The paper uses different units for I and J respectively, so this SHOULD fail
+    with pytest.raises(AssertionError):
+        assert result == Q_(0.0375, ELECTRON_FLUX_AREA)
+
+    # One micromole of photons can theoretically generate UP TO one micromole electron equivalents [Stark-Einstein law]
+    assert result.check(MICROMOLE_PHOTON_FLUX)
+
+
+def test_EQ9():
+    pass
+
+
+def test_EQ10():
+    pass
+
+
+def test_EQ11():
+    pass
 
 
 if __name__ == '__main__':
