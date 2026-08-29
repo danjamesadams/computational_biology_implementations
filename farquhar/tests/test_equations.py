@@ -41,6 +41,8 @@ def test_carboxylase_velocity_with_arbitrary_values() -> None:
         C=Q_(10, MICROBAR),
         O=Q_(10, MILLIBAR),
         R=Q_(10, DIMENSIONLESS),
+        f=None,  # Not used here
+        I=None,  # Not used here
     )
     enzyme = EnzymeParameters(
         Kc=Q_(10, MICROBAR),
@@ -64,6 +66,8 @@ def test_oxygenase_velocity_with_arbitrary_values() -> None:
         C=Q_(5, MICROBAR),
         O=Q_(5, MILLIBAR),
         R=Q_(5, DIMENSIONLESS),
+        f=None,  # Not used here
+        I=None,  # Not used here
     )
     enzyme = EnzymeParameters(
         Kc=Q_(5, MICROBAR),
@@ -87,6 +91,8 @@ def test_ratio_with_arbitrary_values() -> None:
         C=Q_(5, MICROBAR),
         O=Q_(2.5, MILLIBAR),
         R=Q_(5, DIMENSIONLESS),
+        f=None,  # Not used here
+        I=None,  # Not used here
     )
     enzyme = EnzymeParameters(
         Kc=Q_(5, MICROBAR),
