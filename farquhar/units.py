@@ -28,6 +28,7 @@ MILLIBAR = ureg.millibar
 # Custom units
 ureg.define("gram_chlorophyll = gram")
 ureg.define("microelectron_equivalent = micromole")  # Used to represent electron transfer capacity
+ureg.define("micromole_photons = micromole")
 
 # Derived units
 ELECTRON_FLUX_AREA = ureg.microelectron_equivalent / METER ** 2 / SECOND
@@ -36,6 +37,7 @@ ENERGY_PER_MOLE = JOULE / MOLE
 ENERGY_PER_MOLE_PER_KELVIN = ENERGY_PER_MOLE / KELVIN
 MICROMOLE_FLUX = MICROMOLE / METER ** 2 / SECOND
 MICROMOLE_PER_GRAM_OF_CHLOROPHYLL = MICROMOLE / ureg.gram_chlorophyll
+MICROMOLE_PHOTON_FLUX = ureg.micromole_photons / METER ** 2 / SECOND
 
 # Semantic aliases for readability in parameters.py
 ACTIVATION_ENERGY = ENERGY_PER_MOLE
