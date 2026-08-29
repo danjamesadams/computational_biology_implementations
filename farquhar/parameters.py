@@ -19,6 +19,8 @@ class Conditions:
     C: Quantity
     O: Quantity
     R: Quantity
+    f: Quantity
+    I: Quantity
 
 
 @dataclass(frozen=True)
