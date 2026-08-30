@@ -72,19 +72,14 @@ def maximum_carboxylation_velocity_by_etc(conditions: Conditions, enzyme: Enzyme
     """Equation 10, Farquhar et al. (1980)"""
     return (
         potential_rate_of_electron_transport(conditions) /
-        4 + (4 * oxygenation_to_carboxylation_ratio(conditions, enzyme))
+        (4 + (4 * oxygenation_to_carboxylation_ratio(conditions, enzyme)))
     )
-# The original form of the denominator is '2 * (2 + (2 * oxygenation_to_carboxylation_ratio(conditions, enzyme)))'
-def carboxylation_velocity_limited_by_etc2(conditions: Conditions, enzyme: EnzymeParameters) -> float:
-    return (
-        potential_rate_of_electron_transport(conditions) /
-        4 + (4 * oxygenation_to_carboxylation_ratio(conditions, enzyme))
-    )
+
 
 # Equation 11
 def carboxylation_velocity_as_min_of_rubp_or_etc_rates(conditions: Conditions, enzyme: EnzymeParameters) -> float:
     """Equation 11, Farquhar et al. (1980)"""
     return min(
         carboxylation_velocity_at_rubp_saturation(conditions, enzyme),
-        carboxylation_velocity_limited_by_etc(conditions, enzyme)
+        maximum_carboxylation_velocity_by_etc(conditions, enzyme)
     )
