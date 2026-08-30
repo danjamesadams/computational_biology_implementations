@@ -68,7 +68,7 @@ def carboxylation_velocity_at_rubp_saturation(conditions: Conditions, enzyme: En
 
 
 # Equation 10
-def carboxylation_velocity_limited_by_etc(conditions: Conditions, enzyme: EnzymeParameters) -> float:
+def maximum_carboxylation_velocity_by_etc(conditions: Conditions, enzyme: EnzymeParameters) -> float:
     """Equation 10, Farquhar et al. (1980)"""
     return (
         potential_rate_of_electron_transport(conditions) /
