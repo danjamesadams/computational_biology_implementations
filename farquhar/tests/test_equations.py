@@ -204,15 +204,63 @@ def test_potential_rate_of_electron_transport_with_arbitrary_values() -> None:
     assert result.check(MICROMOLE_PHOTON_FLUX)
 
 
-def test_EQ9():
-    pass
+def test_that_carboxylation_velocity_at_rubp_saturation_works_with_arbitrary_values() -> None:
+    """Check that carboxylation velocity at RuBP saturation works with arbitrary values."""
+    conditions = Conditions(
+        C=Q_(5, MICROBAR),
+        O=Q_(2, MILLIBAR),
+        R=Q_(5, DIMENSIONLESS),  # Keeping this for extra test
+        f=None,  # Not used here
+        I=None,  # Not used here
+    )
+    enzyme = EnzymeParameters(
+        Kc=Q_(5, MICROBAR),
+        Ko=Q_(5, MILLIBAR),
+        Kprimer=Q_(5, DIMENSIONLESS),  # Keeping this for extra test
+        Vcmax=Q_(6, MICROMOLE_FLUX),
+        Vomax=None,  # Not used here
+    )
+
+    result = carboxylation_velocity_at_rubp_saturation(conditions, enzyme)
+
+    assert result == Q_(2.5, MICROMOLE_FLUX)
+    assert result.check(MICROMOLE_FLUX)
+
+    # Check that adding the RuBisCo limitation returns the same result as equation 2
+    rubisco = conditions.R / (conditions.R + enzyme.Kprimer)
+    carboxylation = carboxylation_velocity(conditions, enzyme)
+
+    assert (result * rubisco) == carboxylation
 
 
-def test_EQ10():
-    pass
+def test_maximum_rate_allowed_by_electron_transport_chain_with_arbitrary_values() -> None:
+    """Check that the maximum rate of electron transport equation returns appropriate results and units."""
+    conditions = Conditions(
+        C=Q_(5, MICROBAR),
+        O=Q_(5, MILLIBAR),
+        R=Q_(5, DIMENSIONLESS),
+        f=Q_(0.25, DIMENSIONLESS),
+        I=Q_(0.8, MICROMOLE_PHOTON_FLUX),
+    )
+    enzyme = EnzymeParameters(
+        Kc=Q_(5, MICROBAR),
+        Ko=Q_(5, MILLIBAR),
+        Kprimer=Q_(5, DIMENSIONLESS),
+        Vcmax=Q_(5, MICROMOLE_FLUX),
+        Vomax=Q_(5, MICROMOLE_FLUX),
+    )
+
+    result = maximum_carboxylation_velocity_by_etc(conditions, enzyme)
+
+    # A little messy, probably better to use nice numbers
+    assert pytest.approx(result, 0.0001) == Q_(0.0375, MICROMOLE_PHOTON_FLUX)
+    assert result.check(f"{ureg.micromole_photons} / {METER} ** 2 / {SECOND}")
 
 
-def test_EQ11():
+# TODO: Probably best to use pytest parameters here and feed them in. Might actually be better across the WHOLE thing
+def test_carboxylation_velocity_as_min_of_rubp_or_etc_rates_returns_correct_rate_with_arbitrary_values() -> None:
+    """Check that the minimum rate of electron transport equation returns appropriate results and units."""
+    # TODO: Situation with both sides being the limiting factor
     pass
 
 
