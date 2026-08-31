@@ -17,8 +17,8 @@ the one provided on pages 88-89 is ordered according to which equations feature 
 | $K_c$           | μbar                                       | Michaelis-Menten constant for CO<sub>2</sub>                | 2-4, 9        |
 | $O$             | mbar                                       | Partial pressure of O<sub>2</sub>                           | 2-4, 9        |
 | $K_o$           | mbar                                       | Michaelis-Menten constant for CO<sub>2</sub>                | 2-4, 9        |
-| $R$             | Not listed                                 | Concentration of free (unbound) RuBP                        | 2, 3          |
-| $K'_r$          | Not listed                                 | Effective Michaelis-Menten constant for RuBP                | 2, 3          |
+| $R$             | μM*                                        | Concentration of free (unbound) RuBP                        | 2, 3          |
+| $K'_r$          | μM*                                        | Effective Michaelis-Menten constant for RuBP                | 2, 3          |
 | $V_{o_\max}$    | μmol m<sup>-2</sup> s<sup>-1</sup>         | Maximum velocity of carboxylase activity                    | 3, 4          |
 | $φ$             | None                                       | Ratio (number) of oxygenations that occur per carboxylation | 4, 6, 7, 10   |
 | $J$             | μEq m<sup>-2</sup> s<sup>-1</sup>          | Potential rate of electron transport                        | 8, 10         |
@@ -26,3 +26,9 @@ the one provided on pages 88-89 is ordered according to which equations feature 
 | $I$             | μmol photons m<sup>-2</sup> s<sup>-1</sup> | Irradiance (absorbed photon flux)                           | 8             |  
 | $W<sub>c</sub>$ | μmol m<sup>-2</sup> s<sup>-1</sup>         | Rate of carboxylation (limited by RuBP saturation)          | 9, 11         |
 | $J'$            | μEq m<sup>-2</sup> s<sup>-1</sup>          | Rate of carboxylation (limited by RuBP availability/ETC)    | 10, 11        |
+
+\* Neither units nor 'standard values' are provided for RuBisCo kinetics ($R$, $K'_r$) in the paper; these units are taken from *von Caemmerer S (2000)*.
+
+<h2>References</h2>
+[1] Farquhar, GD, von Caemmerer, S, Berry, JA (1980). A biochemical model of photosynthetic CO2 assimilation in leaves of C3 species. *Planta*, **149**(1), 78–90<br>
+[2] von Caemmerer, S (2000). *Biochemical Models of Leaf Photosynthesis.* Techniques in Plant Sciences, no. 2. Collingwood, Victoria: CSIRO Publishing. ISBN: 9780643103405
