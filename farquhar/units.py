@@ -20,6 +20,9 @@ MICROMOLE = ureg.micromole
 MOLE = ureg.mole
 SECOND = ureg.second
 
+# Concentration (for RuBisCo kinetics)
+MICROMOLAR = ureg.micromolar
+
 # Pressure
 BAR = ureg.bar
 MICROBAR = ureg.microbar
