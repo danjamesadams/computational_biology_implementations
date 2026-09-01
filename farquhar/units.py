@@ -55,4 +55,3 @@ stark_einstein.add_transformation(
     lambda ureg, x: ureg.Quantity(x.to(MICROMOLE_PHOTON_FLUX).magnitude, ELECTRON_FLUX_AREA)
 )
 ureg.add_context(stark_einstein)
-
