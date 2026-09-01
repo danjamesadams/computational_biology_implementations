@@ -4,31 +4,16 @@ from pint import Quantity
 
 
 @dataclass(frozen=True)
-class AssimilationRates:
-    """Rates required to calculate net CO2 assimilation."""
+class AssimilationLimits:
+    """Parameters required to calculate equations 2-11."""
 
-    Vc: Quantity
-    Vo: Quantity
-    Rd: Quantity
-
-
-@dataclass(frozen=True)
-class Conditions:
-    """Environmental parameters that affect carboxylation and oxygenation velocities."""
-
-    C: Quantity
-    O: Quantity
-    R: Quantity
-    f: Quantity
-    I: Quantity
-
-
-@dataclass(frozen=True)
-class EnzymeParameters:
-    """Internal leaf properties required to calculate carboxylation and oxygenation velocities"""
-
-    Kc: Quantity
-    Ko: Quantity
-    Kprimer: Quantity
     Vcmax: Quantity
     Vomax: Quantity
+    C: Quantity
+    O: Quantity
+    Kc: Quantity
+    Ko: Quantity
+    R: Quantity
+    Kprimer: Quantity
+    f: Quantity
+    I: Quantity
