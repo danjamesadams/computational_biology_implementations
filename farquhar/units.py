@@ -3,7 +3,7 @@ This module implements the units found in pages 88-89 of the Farquhar et al. (19
 ensures any mistakes caused by confounding units will be caught. Units have been grouped by category and alphabetised
 for human readability - they do not appear in the order in which they are presented in the paper.
 """
-from pint import UnitRegistry
+from pint import Context, UnitRegistry
 
 
 # Helper variables
@@ -29,9 +29,9 @@ MICROBAR = ureg.microbar
 MILLIBAR = ureg.millibar
 
 # Custom units
+ureg.define("electron_equivalent = [electron_transport]")
 ureg.define("gram_chlorophyll = gram")
-ureg.define("microelectron_equivalent = micromole")  # Used to represent electron transfer capacity
-ureg.define("micromole_photons = micromole")
+ureg.define("mole_photons = [light_quanta]")
 
 # Derived units
 ELECTRON_FLUX_AREA = ureg.microelectron_equivalent / METER ** 2 / SECOND
@@ -47,3 +47,12 @@ ACTIVATION_ENERGY = ENERGY_PER_MOLE
 CO2_FLUX = MICROMOLE_FLUX
 O2_FLUX = MICROMOLE_FLUX
 PHOTON_FLUX = MICROMOLE_FLUX
+
+# To allow 1:1 Stark-Einstein conversion between the units of J and I
+stark_einstein = Context("stark_einstein")
+stark_einstein.add_transformation(
+    "[light_quanta] / [length] ** 2 / [time]", "[electron_transport] / [length] ** 2 / [time]",
+    lambda ureg, x: ureg.Quantity(x.to(MICROMOLE_PHOTON_FLUX).magnitude, ELECTRON_FLUX_AREA)
+)
+ureg.add_context(stark_einstein)
+
