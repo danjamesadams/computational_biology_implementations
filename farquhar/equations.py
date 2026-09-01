@@ -124,3 +124,6 @@ def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_
     vcmax = min(kc * Rt, kc * Et)
 
     return vcmax
+
+
+# Equation 16
