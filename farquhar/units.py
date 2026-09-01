@@ -38,9 +38,11 @@ ELECTRON_FLUX_AREA = ureg.microelectron_equivalent / METER ** 2 / SECOND
 ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL = ureg.microelectron_equivalent / ureg.gram_chlorophyll / SECOND
 ENERGY_PER_MOLE = JOULE / MOLE
 ENERGY_PER_MOLE_PER_KELVIN = ENERGY_PER_MOLE / KELVIN
+MICROMOLE_CHLOROPHYLL_FLUX = MICROMOLE / ureg.gram_chlorophyll / SECOND
 MICROMOLE_FLUX = MICROMOLE / METER ** 2 / SECOND
 MICROMOLE_PER_GRAM_OF_CHLOROPHYLL = MICROMOLE / ureg.gram_chlorophyll
 MICROMOLE_PHOTON_FLUX = ureg.micromole_photons / METER ** 2 / SECOND
+PER_SECOND = SECOND ** -1
 
 # Semantic aliases for readability in parameters.py
 ACTIVATION_ENERGY = ENERGY_PER_MOLE
