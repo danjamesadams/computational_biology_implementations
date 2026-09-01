@@ -92,3 +92,35 @@ def carboxylation_rate_as_min_of_rubp_or_etc(*, Wc: Quantity, Jprime: Quantity) 
     Vc = min(Wc.magnitude, Jprime.magnitude)
 
     return Vc
+
+
+# Equation 12
+def carboxylation_rate_at_in_vivo_enzyme_concentration(*, kprimec: Quantity, Rt: Quantity) -> Quantity:
+    """Equation 12, Farquhar et al. (1980)"""
+    vc = kprimec * Rt
+
+    return vc
+
+
+# Equation 13
+def turnover_number_at_carboxylation_site(*, C: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity, kc: Quantity) -> Quantity:
+    """Equation 13, Farquhar et al. (1980)"""
+    kprimec = (kc * C) / (C + (Kc * (1 + O/Ko)))
+
+    return kprimec
+
+
+# Equation 14
+def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(*, kprimec: Quantity, Rt: Quantity, Et: Quantity) -> Quantity:
+    """Equation 14, Farquhar et al. (1980)"""
+    vc = min(kprimec * Rt, kprimec * Et)
+
+    return vc
+
+
+# Equation 15
+def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(*, kc: Quantity, Rt: Quantity, Et: Quantity) -> Quantity:
+    """Equation 15, Farquhar et al. (1980)"""
+    vcmax = min(kc * Rt, kc * Et)
+
+    return vcmax
