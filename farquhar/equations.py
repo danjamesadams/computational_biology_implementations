@@ -177,7 +177,7 @@ def chloroplast_turnover_ratio(
         # Provided the equations are approximately equal, return the values as they are without raising an exception
         return ChloroplastTurnoverRatioValues(Vomax=Vomax, Vcmax=Vcmax, ko=ko, kc=kc)
 
-    # Exactly one missing: solve for it algebraically.
+    # If here, only one missing value left: solve algebraically
     if missing_values[0] == "Vomax":
         Vomax = Vcmax * (ko / kc)
     elif missing_values[0] == "Vcmax":
@@ -191,21 +191,16 @@ def chloroplast_turnover_ratio(
 
 
 # Equation 17
-def chloroplast_oxygenation_to_carboxylation_ratio(
-        *,
-        ko: Quantity,
-        kc: Quantity,
-        O: Quantity,
-        Ko: Quantity,
-        C: Quantity,
-        Kc: Quantity
-) -> Quantity:
+def chloroplast_oxygenation_to_carboxylation_ratio(c: AssimilationLimitsChloroplast) -> Quantity:
     """Equation 17, Farquhar et al. (1980)"""
-    phi = (ko / kc) * ((O / Ko) / (C / Kc))
+    phi = (c.ko / c.kc) * ((c.O / c.Ko) / (c.C / c.Kc))
 
     return phi
 
 
 # Equation 18
-def chloroplast_oxygenation_velocity() -> None:
-    pass
+def chloroplast_oxygenation_velocity(*, phi: Quantity, vc: Quantity) -> Quantity:
+    """Equation 18, Farquhar et al. (1980)"""
+    vo = phi * vc
+
+    return vo
