@@ -97,7 +97,7 @@ def carboxylation_rate_as_min_of_rubp_or_etc(*, Wc: Quantity, Jprime: Quantity) 
 
 
 # Equation 12
-def carboxylation_rate_at_in_vivo_enzyme_concentration(*, kprimec: Quantity, Rt: Quantity) -> Quantity:
+def chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration(*, kprimec: Quantity, Rt: Quantity) -> Quantity:
     """Equation 12, Farquhar et al. (1980)"""
     vc = kprimec * Rt
 
@@ -105,7 +105,7 @@ def carboxylation_rate_at_in_vivo_enzyme_concentration(*, kprimec: Quantity, Rt:
 
 
 # Equation 13
-def turnover_number_at_carboxylation_site(c: AssimilationLimitsChloroplast) -> Quantity:
+def chloroplast_turnover_number_at_carboxylation_site(c: AssimilationLimitsChloroplast) -> Quantity:
     """Equation 13, Farquhar et al. (1980)"""
     kprimec = (c.kc * c.C) / (c.C + (c.Kc * (1 + c.O/c.Ko)))
 
@@ -113,7 +113,7 @@ def turnover_number_at_carboxylation_site(c: AssimilationLimitsChloroplast) -> Q
 
 
 # Equation 14
-def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(
+def chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(
         *, kprimec: Quantity, c: AssimilationLimitsChloroplast
 ) -> Quantity:
     """Equation 14, Farquhar et al. (1980)"""
@@ -122,8 +122,9 @@ def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(
     return vc
 
 
+# TODO: This is just a specialised version of equation 14 - could refactor
 # Equation 15
-def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(
+def chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(
         c: AssimilationLimitsChloroplast
 ) -> Quantity:
     """Equation 15, Farquhar et al. (1980)"""
@@ -134,7 +135,7 @@ def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_
 
 # Equation 16
 @dataclass(frozen=True)
-class TurnoverRatioValues:
+class ChloroplastTurnoverRatioValues:
     """The four variables used in equation 16, grouped together to return consistently."""
     Vomax: Quantity
     Vcmax: Quantity
@@ -142,13 +143,13 @@ class TurnoverRatioValues:
     kc: Quantity
 
 
-def quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
+def chloroplast_turnover_ratio(
         *,
         Vomax: Quantity | None = None,
         Vcmax: Quantity | None = None,
         ko: Quantity | None = None,
         kc: Quantity | None = None
-) -> TurnoverRatioValues:
+) -> ChloroplastTurnoverRatioValues:
     """
     Equation 16, Farquhar et al. (1980)
 
@@ -174,7 +175,7 @@ def quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
             raise ValueError(f"Equation not true: {Vomax}/{Vcmax} ({left_fraction}) != ({right_fraction}) {ko}/{kc}")
 
         # Provided the equations are approximately equal, return the values as they are without raising an exception
-        return TurnoverRatioValues(Vomax=Vomax, Vcmax=Vcmax, ko=ko, kc=kc)
+        return ChloroplastTurnoverRatioValues(Vomax=Vomax, Vcmax=Vcmax, ko=ko, kc=kc)
 
     # Exactly one missing: solve for it algebraically.
     if missing_values[0] == "Vomax":
@@ -186,4 +187,25 @@ def quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
     else:  # kc is the only one left
         kc = ko * (Vcmax / Vomax)
 
-    return TurnoverRatioValues(Vomax=Vomax, Vcmax=Vcmax, ko=ko, kc=kc)
+    return ChloroplastTurnoverRatioValues(Vomax=Vomax, Vcmax=Vcmax, ko=ko, kc=kc)
+
+
+# Equation 17
+def chloroplast_oxygenation_to_carboxylation_ratio(
+        *,
+        ko: Quantity,
+        kc: Quantity,
+        O: Quantity,
+        Ko: Quantity,
+        C: Quantity,
+        Kc: Quantity
+) -> Quantity:
+    """Equation 17, Farquhar et al. (1980)"""
+    phi = (ko / kc) * ((O / Ko) / (C / Kc))
+
+    return phi
+
+
+# Equation 18
+def chloroplast_oxygenation_velocity() -> None:
+    pass
