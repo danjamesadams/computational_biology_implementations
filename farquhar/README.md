@@ -12,14 +12,14 @@ the one provided on pages 88-89 is ordered according to which equations feature 
 | $V<sub>c</sub>$ | μmol m<sup>-2</sup> s<sup>-1</sup>         | Rate of carboxylation                                          | 1, 2, 4-7, 11 |               |
 | $V<sub>o</sub>$ | μmol m<sup>-2</sup> s<sup>-1</sup>         | Rate of oxygenation                                            | 1, 3-6        |               |
 | $R<sub>d</sub>$ | μmol m<sup>-2</sup> s<sup>-1</sup>         | Rate of 'dark respiration'                                     | 1             |               |
-| $V_{c_\max}$    | μmol m<sup>-2</sup> s<sup>-1</sup>         | Maximum velocity of carboxylase activity                       | 2, 4, 9       |               |
+| $V_{c_\max}$    | μmol m<sup>-2</sup> s<sup>-1</sup>         | Maximum velocity of carboxylase activity                       | 2, 4, 9, 16   |               |
 | $C$             | μbar                                       | Partial pressure of CO<sub>2</sub>                             | 2-4, 9, 13    |               |
 | $K_c$           | μbar                                       | Michaelis-Menten constant for CO<sub>2</sub>                   | 2-4, 9, 13    |               |
 | $O$             | mbar                                       | Partial pressure of O<sub>2</sub>                              | 2-4, 9, 13    |               |
 | $K_o$           | mbar                                       | Michaelis-Menten constant for CO<sub>2</sub>                   | 2-4, 9, 13    |               |
 | $R$             | μM*                                        | Concentration of free (unbound) RuBP                           | 2, 3          |               |
 | $K'_r$          | μM*                                        | Effective Michaelis-Menten constant for RuBP                   | 2, 3          |               |
-| $V_{o_\max}$    | μmol m<sup>-2</sup> s<sup>-1</sup>         | Maximum velocity of carboxylase activity                       | 3, 4          |               |
+| $V_{o_\max}$    | μmol m<sup>-2</sup> s<sup>-1</sup>         | Maximum velocity of carboxylase activity                       | 3, 4, 16      |               |
 | $φ$             | None                                       | Ratio (number) of oxygenations that occur per carboxylation    | 4, 6, 7, 10   |               |
 | $J$             | μEq m<sup>-2</sup> s<sup>-1</sup>          | Potential rate of electron transport                           | 8, 10         |               |
 | $f$             | None                                       | Fraction of light not absorbed by chloroplast lamellae         | 8             |               |               
@@ -29,9 +29,10 @@ the one provided on pages 88-89 is ordered according to which equations feature 
 | $v_c$           | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Rate of carboxylation at enzyme concentrations found *in vivo* | 12, 14        |               |
 | $k'_c$          | s<sup>-1</sup>                             | Scaled<sup>†</sup> turnover number of the carboxylase site     | 12-14         |               |
 | $R_t$           | s<sup>-1</sup>                             | Total concentration (free **and** bound) of RuBP               | 12, 14        |               |
-| $k_c$           | s<sup>-1</sup>                             | Turnover number of the carboxylase site                        | 13, 15        |               |
+| $k_c$           | s<sup>-1</sup>                             | Turnover number of the carboxylase site                        | 13, 15, 16    |               |
 | $E_t$           | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Total concentration of enzyme sites                            | 14, 15        |               |
-| $v_{c_\max}$    | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Maximum carboxylation rate at saturating CO<sub>2</sub> levels | 15            |
+| $v_{c_\max}$    | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Maximum carboxylation rate at saturating CO<sub>2</sub> levels | 15            |               |
+| $k_o$           | s<sup>-1</sup>                             | Turnover number of the oxygenase site                          | 16            |               |
 
 \* Neither units nor 'standard values' are provided for RuBisCo kinetics ($R$, $K'_r$) in the paper; these units are taken from *von Caemmerer S (2000)*.<br>
 <sup>†</sup> $k'_c$ is the fixed turnover number of the enzyme ($k_c$) adjusted by the CO<sub>2</sub>/O<sub>2</sub> competitive inhibition term used in equations 2 and 9.  
