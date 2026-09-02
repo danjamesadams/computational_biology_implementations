@@ -1,6 +1,9 @@
+from dataclasses import dataclass
+from math import isclose
+
 from pint import Quantity
 
-from farquhar.parameters import AssimilationLimits
+from farquhar.parameters import AssimilationLimits, AssimilationLimitsChloroplast
 
 
 # Equation 1
@@ -68,10 +71,9 @@ def potential_rate_of_electron_transport(*, f: Quantity, I: Quantity) -> Quantit
 
 
 # Equation 9
-def carboxylation_velocity_at_rubp_saturation(*, Vcmax: Quantity, C: Quantity, Kc: Quantity, O: Quantity,
-                                              Ko: Quantity) -> Quantity:
+def carboxylation_velocity_at_rubp_saturation(k: AssimilationLimits) -> Quantity:
     """Equation 9, Farquhar et al. (1980)"""
-    Wc = Vcmax * (C / (C + (Kc * (1 + O / Ko))))
+    Wc = k.Vcmax * (k.C / (k.C + (k.Kc * (1 + k.O / k.Ko))))
 
     return Wc
 
@@ -103,27 +105,85 @@ def carboxylation_rate_at_in_vivo_enzyme_concentration(*, kprimec: Quantity, Rt:
 
 
 # Equation 13
-def turnover_number_at_carboxylation_site(*, C: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity, kc: Quantity) -> Quantity:
+def turnover_number_at_carboxylation_site(c: AssimilationLimitsChloroplast) -> Quantity:
     """Equation 13, Farquhar et al. (1980)"""
-    kprimec = (kc * C) / (C + (Kc * (1 + O/Ko)))
+    kprimec = (c.kc * c.C) / (c.C + (c.Kc * (1 + c.O/c.Ko)))
 
     return kprimec
 
 
 # Equation 14
-def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(*, kprimec: Quantity, Rt: Quantity, Et: Quantity) -> Quantity:
+def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(
+        *, kprimec: Quantity, c: AssimilationLimitsChloroplast
+) -> Quantity:
     """Equation 14, Farquhar et al. (1980)"""
-    vc = min(kprimec * Rt, kprimec * Et)
+    vc = min(kprimec * c.Rt, kprimec * c.Et)
 
     return vc
 
 
 # Equation 15
-def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(*, kc: Quantity, Rt: Quantity, Et: Quantity) -> Quantity:
+def carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(
+        c: AssimilationLimitsChloroplast
+) -> Quantity:
     """Equation 15, Farquhar et al. (1980)"""
-    vcmax = min(kc * Rt, kc * Et)
+    vcmax = min(c.kc * c.Rt, c.kc * c.Et)
 
     return vcmax
 
 
 # Equation 16
+@dataclass(frozen=True)
+class TurnoverRatioValues:
+    """The four variables used in equation 16, grouped together to return consistently."""
+    Vomax: Quantity
+    Vcmax: Quantity
+    ko: Quantity
+    kc: Quantity
+
+
+def quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
+        *,
+        Vomax: Quantity | None = None,
+        Vcmax: Quantity | None = None,
+        ko: Quantity | None = None,
+        kc: Quantity | None = None
+) -> TurnoverRatioValues:
+    """
+    Equation 16, Farquhar et al. (1980)
+
+    This equation is different from the rest so far in that it is proving an identity rather than producing an output
+    from various inputs. I've decided to implement it so that, given three of the values, it computes the fourth OR
+    given all four of the values, it validates the equation.
+    """
+    input_values = {"Vomax": Vomax, "Vcmax": Vcmax, "ko": ko, "kc": kc}
+    missing_values = [name for name, value in input_values.items() if value is None]
+
+    # Too many unknown variables
+    if len(missing_values) > 1:
+        raise ValueError(f"At least three values must be provided. Missing values supplied were: {missing_values}")
+
+
+    # All four variables provided, so validate equation
+    if not missing_values:
+
+        left_fraction = Vomax / Vcmax
+        right_fraction = ko / kc
+
+        if not isclose(left_fraction, right_fraction, rel_tol=1E-3):
+            raise ValueError(f"Equation not true: {Vomax}/{Vcmax} ({left_fraction}) != ({right_fraction}) {ko}/{kc}")
+
+        # Provided the equations are approximately equal, return the values as they are without raising an exception
+        return TurnoverRatioValues(Vomax=Vomax, Vcmax=Vcmax, ko=ko, kc=kc)
+
+    # Exactly one missing: solve for it algebraically.
+    if missing_values[0] == "Vomax":
+        Vomax = Vcmax * (ko / kc)
+    elif missing_values[0] == "Vcmax":
+        Vcmax = Vomax * (kc / ko)
+    elif missing_values[0] == "ko":
+        ko = kc * (Vomax / Vcmax)
+    else:  # kc is the only one left
+        kc = ko * (Vcmax / Vomax)
+
+    return TurnoverRatioValues(Vomax=Vomax, Vcmax=Vcmax, ko=ko, kc=kc)
