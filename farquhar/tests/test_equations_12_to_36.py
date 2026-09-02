@@ -109,3 +109,26 @@ def test_eq16_raises_exception_with_fewer_than_three_values(standard_limits: Ass
     """Check chloroplast_turnover_ratio() raises exception with too few inputs."""
     with pytest.raises(ValueError):
         chloroplast_turnover_ratio(Vomax=None, Vcmax=None, kc=standard_limits.kc, ko=standard_limits.ko)
+
+
+def test_eq17(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check chloroplast_oxygenation_to_carboxylation_ratio()."""
+    result = chloroplast_oxygenation_to_carboxylation_ratio(standard_limits)
+
+    assert result.to(DIMENSIONLESS).magnitude == pytest.approx(0.27, abs=0.01)
+    assert result.check(DIMENSIONLESS)
+
+
+def test_eq18(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check chloroplast_oxygenation_velocity()."""
+    # First generate phi using equation 17.
+    phi = chloroplast_oxygenation_to_carboxylation_ratio(standard_limits)
+
+    # Next generate vc using equation 12.
+    kprimec = chloroplast_turnover_number_at_carboxylation_site(standard_limits)
+    vc = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration(kprimec=kprimec, Rt=standard_limits.Rt)
+
+    result = chloroplast_oxygenation_velocity(phi=phi, vc=vc)
+
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(31.28, abs=0.01)
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
