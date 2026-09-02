@@ -31,3 +31,4 @@ class AssimilationLimitsChloroplast:
     kc: Quantity
     Et: Quantity
     ko: Quantity
+    Rp: Quantity
