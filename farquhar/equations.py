@@ -204,3 +204,48 @@ def chloroplast_oxygenation_velocity(*, phi: Quantity, vc: Quantity) -> Quantity
     vo = phi * vc
 
     return vo
+
+
+# Equation 19
+def phosphoglycerate_pool(*, Rt: Quantity, Rp: Quantity) -> Quantity:
+    """Equation 19, Farquhar et al. (1980)"""
+    pga = 2 * (Rp - Rt)  # Refactored to avoid unnecessary computation
+
+    return pga
+
+
+# Equation 20
+def pyridine_nucleotide_pool(*, NADPH: Quantity | None = None, NADP: Quantity | None = None, Nt: Quantity) -> dict:
+    """
+    Equation 20, Farquhar et al. (1980)
+
+    This equation is not used at all by the final model, but I will implement it in a similar way as for equation 16.
+    """
+    if NADPH is None and NADP is None:
+        raise ValueError("At least one of NADPH or NADP+ is required as an input.")
+
+    # When both are provided, verify the equation and return the values
+    if NADPH is not None and NADP is not None:
+        total = NADP + NADPH
+        if not isclose(total.magnitude, Nt.magnitude, rel_tol=1E-3):
+            raise ValueError(f"Equation not true: {NADPH} + {NADP} ({total}) != {Nt}")
+
+        return {
+            "NADPH": NADPH,
+            "NADP": NADP,
+            "Nt": Nt,
+        }
+
+    # Final case is when only one is provided - work out which and return
+    if NADPH is None:
+        return {
+            "NADPH": Nt - NADP,
+            "NADP": NADP,
+            "Nt": Nt,
+        }
+
+    return {
+            "NADPH": NADPH,
+            "NADP": Nt - NADPH,
+            "Nt": Nt,
+        }
