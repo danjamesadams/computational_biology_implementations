@@ -33,69 +33,72 @@ def test_limits_chosen_match_calculation_listed_on_p81(standard_limits: Assimila
 
 # It makes sense to test equation 13 first as equation 12 depends on it directly.
 def test_eq13(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check turnover_number_at_carboxylation_site()."""
-    result = turnover_number_at_carboxylation_site(standard_limits)
+    """Check chloroplast_turnover_number_at_carboxylation_site()."""
+    result = chloroplast_turnover_number_at_carboxylation_site(standard_limits)
 
     assert result.magnitude == pytest.approx(0.59, abs=0.01)
     assert result.check(PER_SECOND)
 
 
 def test_eq12(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check carboxylation_rate_at_in_vivo_enzyme_concentration()."""
+    """Check chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration()."""
     # First generate k'c to feed into the actual equation of interest.
-    kprimec = turnover_number_at_carboxylation_site(standard_limits)
+    kprimec = chloroplast_turnover_number_at_carboxylation_site(standard_limits)
 
-    result = carboxylation_rate_at_in_vivo_enzyme_concentration(kprimec=kprimec, Rt=standard_limits.Rt)
+    result = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration(kprimec=kprimec, Rt=standard_limits.Rt)
 
     assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(117.02, abs=0.01)
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
 
 
 def test_eq14(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum()."""
+    """Check chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum()."""
     # First generate k'c to feed into the actual equation of interest.
-    kprimec = turnover_number_at_carboxylation_site(standard_limits)
+    kprimec = chloroplast_turnover_number_at_carboxylation_site(standard_limits)
 
-    result = carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(kprimec=kprimec, c=standard_limits)
+    result = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(
+        kprimec=kprimec, c=standard_limits
+    )
 
     assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(50.9, abs=0.01)
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
 
 
 def test_eq15(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2()."""
-    result = carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(standard_limits)
+    """Check chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2()."""
+    result = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(
+        standard_limits
+    )
 
     assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(217.5, abs=0.01)
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
 
     # If we change the value of Rt to be significantly lower, this should then select kc * Rt instead of kc * Et:
     low_rubp = dataclasses.replace(standard_limits, Rt=Q_(10, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL))
-    result_low_rubp = carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(low_rubp)
+    result_low_rubp = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(
+        low_rubp
+    )
 
     assert result_low_rubp.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude < result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude
 
 
 # Vomax and Vcmax are not used again after equation 16, so I have not included them in the standard fixture.
 def test_eq16_with_all_four_values(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2() validates or refutes equation 16."""
-    result = quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
+    """Check chloroplast_turnover_ratio() validates or refutes equation 16."""
+    result = chloroplast_turnover_ratio(
         Vomax=Q_(20.58, MICROMOLE_FLUX),
         Vcmax=Q_(98, MICROMOLE_FLUX),
         kc=standard_limits.kc,
         ko=standard_limits.ko
     )
 
-    assert isinstance(result, TurnoverRatioValues)
+    assert isinstance(result, ChloroplastTurnoverRatioValues)
 
 
 def test_eq16_with_three_values(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2() returns final value when three are given."""
-    result = quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
-        Vomax=Q_(20.58, MICROMOLE_FLUX),
-        Vcmax=None,
-        kc=standard_limits.kc,
-        ko=standard_limits.ko
+    """Check chloroplast_turnover_ratio() returns final value when three are given."""
+    result = chloroplast_turnover_ratio(
+        Vomax=Q_(20.58, MICROMOLE_FLUX), Vcmax=None, kc=standard_limits.kc, ko=standard_limits.ko
     )
 
     assert result.Vcmax.to(MICROMOLE_FLUX).magnitude == pytest.approx(98, abs=0.01)
@@ -103,11 +106,6 @@ def test_eq16_with_three_values(standard_limits: AssimilationLimitsChloroplast) 
 
 
 def test_eq16_raises_exception_with_fewer_than_three_values(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2() raises exception with too few inputs."""
+    """Check chloroplast_turnover_ratio() raises exception with too few inputs."""
     with pytest.raises(ValueError):
-        quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
-            Vomax=None,
-            Vcmax=None,
-            kc=standard_limits.kc,
-            ko=standard_limits.ko
-        )
+        chloroplast_turnover_ratio(Vomax=None, Vcmax=None, kc=standard_limits.kc, ko=standard_limits.ko)
