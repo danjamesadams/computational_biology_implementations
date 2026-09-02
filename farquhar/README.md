@@ -28,14 +28,14 @@ the one provided on pages 88-89 is ordered according to which equations feature 
 | $J'$         | μEq m<sup>-2</sup> s<sup>-1</sup>          | Rate of carboxylation (limited by RuBP availability/ETC)       | 10, 11              |               |
 | $v_c$        | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Rate of carboxylation at enzyme concentrations found *in vivo* | 12, 14, 17, 18      |               |
 | $k'_c$       | s<sup>-1</sup>                             | Scaled<sup>†</sup> turnover number of the carboxylase site     | 12-14               |               |
-| $R_t$        | s<sup>-1</sup>                             | Total concentration (free **and** bound) of RuBP               | 12, 14, 19          |               |
+| $R_t$        | μmol g Chl<sup>-1</sup>                             | Total concentration (free **and** bound) of RuBP               | 12, 14, 19          |               |
 | $k_c$        | s<sup>-1</sup>                             | Turnover number of the carboxylase site                        | 13, 15-17           |               |
-| $E_t$        | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Total concentration of enzyme sites                            | 14, 15              |               |
+| $E_t$        | μmol g Chl<sup>-1</sup>                    | Total concentration of enzyme sites                            | 14, 15              |               |
 | $v_{c_\max}$ | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Maximum carboxylation rate at saturating CO<sub>2</sub> levels | 15                  |               |
 | $k_o$        | s<sup>-1</sup>                             | Turnover number of the oxygenase site                          | 16, 17              |               |
 | $v_o$        | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Rate of oxygenation at enzyme concentrations found *in vivo*   | 17, 18              |               |
-| $R_p$        | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Pool size of potential acceptors (linked to phosphoglycerate)  | 19                  |               |
-| $N_t$        | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Total concentration of NADPH and NADP<sup>+</sup>              | 20                  |               |
+| $R_p$        | μmol g Chl<sup>-1</sup>                    | Pool size of potential acceptors (linked to phosphoglycerate)  | 19                  |               |
+| $N_t$        | μmol g Chl<sup>-1</sup>                    | Total concentration of NADPH and NADP<sup>+</sup>              | 20                  |               |
 
 \* Neither units nor 'standard values' are provided for RuBisCo kinetics ($R$, $K'_r$) in the paper; these units are taken from *von Caemmerer S (2000)*.<br>
 <sup>†</sup> $k'_c$ is the fixed turnover number of the enzyme ($k_c$) adjusted by the CO<sub>2</sub>/O<sub>2</sub> competitive inhibition term used in equations 2 and 9.  
