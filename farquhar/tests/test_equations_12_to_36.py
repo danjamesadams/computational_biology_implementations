@@ -18,6 +18,7 @@ def standard_limits() -> AssimilationLimitsChloroplast:
         Rt=Q_(200, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),  # Arbitrarily chosen initial concentration of total RuBP
         kc=Q_(2.5, PER_SECOND),
         Et=Q_(87, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        ko=Q_(0.525, PER_SECOND),
     )
 
 
@@ -73,3 +74,40 @@ def test_eq15(standard_limits: AssimilationLimitsChloroplast) -> None:
     result_low_rubp = carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(low_rubp)
 
     assert result_low_rubp.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude < result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude
+
+
+# Vomax and Vcmax are not used again after equation 16, so I have not included them in the standard fixture.
+def test_eq16_with_all_four_values(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2() validates or refutes equation 16."""
+    result = quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
+        Vomax=Q_(20.58, MICROMOLE_FLUX),
+        Vcmax=Q_(98, MICROMOLE_FLUX),
+        kc=standard_limits.kc,
+        ko=standard_limits.ko
+    )
+
+    assert isinstance(result, TurnoverRatioValues)
+
+
+def test_eq16_with_three_values(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2() returns final value when three are given."""
+    result = quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
+        Vomax=Q_(20.58, MICROMOLE_FLUX),
+        Vcmax=None,
+        kc=standard_limits.kc,
+        ko=standard_limits.ko
+    )
+
+    assert result.Vcmax.to(MICROMOLE_FLUX).magnitude == pytest.approx(98, abs=0.01)
+    assert result.Vcmax.check(MICROMOLE_FLUX)
+
+
+def test_eq16_raises_exception_with_fewer_than_three_values(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2() raises exception with too few inputs."""
+    with pytest.raises(ValueError):
+        quadratic_saturated_oxygenase_turnover_ratio_from_appendix_2(
+            Vomax=None,
+            Vcmax=None,
+            kc=standard_limits.kc,
+            ko=standard_limits.ko
+        )
