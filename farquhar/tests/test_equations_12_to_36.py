@@ -15,10 +15,11 @@ def standard_limits() -> AssimilationLimitsChloroplast:
         O=Q_(210, MILLIBAR),
         Kc=Q_(460, MICROBAR),
         Ko=Q_(330, MILLIBAR),
-        Rt=Q_(200, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),  # Arbitrarily chosen initial concentration of total RuBP
+        Rt=Q_(175, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),  # Arbitrarily chosen initial concentration of total RuBP
         kc=Q_(2.5, PER_SECOND),
         Et=Q_(87, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
         ko=Q_(0.525, PER_SECOND),
+        Rp=Q_(300, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
     )
 
 
@@ -47,7 +48,7 @@ def test_eq12(standard_limits: AssimilationLimitsChloroplast) -> None:
 
     result = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration(kprimec=kprimec, Rt=standard_limits.Rt)
 
-    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(117.02, abs=0.01)
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(102.39, abs=0.01)
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
 
 
@@ -85,6 +86,7 @@ def test_eq15(standard_limits: AssimilationLimitsChloroplast) -> None:
 # Vomax and Vcmax are not used again after equation 16, so I have not included them in the standard fixture.
 def test_eq16_with_all_four_values(standard_limits: AssimilationLimitsChloroplast) -> None:
     """Check chloroplast_turnover_ratio() validates or refutes equation 16."""
+    # First check that the equation holds true (no error)
     result = chloroplast_turnover_ratio(
         Vomax=Q_(20.58, MICROMOLE_FLUX),
         Vcmax=Q_(98, MICROMOLE_FLUX),
@@ -93,6 +95,15 @@ def test_eq16_with_all_four_values(standard_limits: AssimilationLimitsChloroplas
     )
 
     assert isinstance(result, ChloroplastTurnoverRatioValues)
+
+    # Next check that an incorrect value raises an issue
+    with pytest.raises(ValueError):
+        chloroplast_turnover_ratio(
+            Vomax=Q_(40, MICROMOLE_FLUX),
+            Vcmax=Q_(98, MICROMOLE_FLUX),
+            kc=standard_limits.kc,
+            ko=standard_limits.ko
+        )
 
 
 def test_eq16_with_three_values(standard_limits: AssimilationLimitsChloroplast) -> None:
@@ -130,5 +141,59 @@ def test_eq18(standard_limits: AssimilationLimitsChloroplast) -> None:
 
     result = chloroplast_oxygenation_velocity(phi=phi, vc=vc)
 
-    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(31.28, abs=0.01)
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(27.37, abs=0.01)
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+
+def test_eq19(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check phosphoglycerate_pool()."""
+    result = phosphoglycerate_pool(Rt=standard_limits.Rt, Rp=standard_limits.Rp)
+
+    assert result.to(MICROMOLE_PER_GRAM_OF_CHLOROPHYLL).magnitude == 250
+    assert result.check(MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
+
+
+def test_eq20_with_all_three_values() -> None:
+    """Check pyridine_nucleotide_pool() validates or refutes equation 20."""
+    # First check that the equation holds true (no error)
+    result = pyridine_nucleotide_pool(
+        NADPH=Q_(37.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        NADP=Q_(12.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+    )
+
+    assert isinstance(result, dict)
+
+    # Next check that an incorrect value raises an issue
+    with pytest.raises(ValueError):
+        pyridine_nucleotide_pool(
+            NADPH=Q_(25, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+            NADP=Q_(12.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+            Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        )
+
+
+def test_eq20_with_two_values(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check pyridine_nucleotide_pool() returns the missing value when provided with Rt and one of NADP/NADPH."""
+    nadp_result = pyridine_nucleotide_pool(
+        NADPH=Q_(37.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        NADP=None,
+        Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+    )
+
+    nadph_result = pyridine_nucleotide_pool(
+        NADPH=None,
+        NADP=Q_(12.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+    )
+
+    assert isinstance(nadp_result, dict)
+    assert nadp_result["NADP"] == Q_(12.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
+    assert isinstance(nadph_result, dict)
+    assert nadp_result["NADPH"] == Q_(37.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
+
+
+def test_eq20_raises_exception_with_fewer_than_two_values(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check pyridine_nucleotide_pool() raises an exception with too few inputs."""
+    with pytest.raises(ValueError):
+        pyridine_nucleotide_pool(NADPH=None, NADP=None, Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL))
