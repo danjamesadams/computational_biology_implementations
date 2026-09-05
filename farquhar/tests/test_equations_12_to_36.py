@@ -66,8 +66,8 @@ def test_eq14(standard_limits: AssimilationLimitsChloroplast) -> None:
 
 
 def test_eq15(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2()."""
-    result = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(
+    """Check chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pCO2()."""
+    result = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pCO2(
         standard_limits
     )
 
@@ -75,12 +75,12 @@ def test_eq15(standard_limits: AssimilationLimitsChloroplast) -> None:
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
 
     # If we change the value of Rt to be significantly lower, this should then select kc * Rt instead of kc * Et:
-    low_rubp = dataclasses.replace(standard_limits, Rt=Q_(10, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL))
-    result_low_rubp = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(
-        low_rubp
+    low_RuBP = dataclasses.replace(standard_limits, Rt=Q_(10, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL))
+    result_low_RuBP = chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pCO2(
+        low_RuBP
     )
 
-    assert result_low_rubp.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude < result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude
+    assert result_low_RuBP.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude < result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude
 
 
 # Vomax and Vcmax are not used again after equation 16, so I have not included them in the standard fixture.
@@ -147,7 +147,7 @@ def test_eq18(standard_limits: AssimilationLimitsChloroplast) -> None:
 
 def test_eq19(standard_limits: AssimilationLimitsChloroplast) -> None:
     """Check phosphoglycerate_pool()."""
-    result = phosphoglycerate_pool(Rt=standard_limits.Rt, Rp=standard_limits.Rp)
+    result = PGA_pool(Rt=standard_limits.Rt, Rp=standard_limits.Rp)
 
     assert result.to(MICROMOLE_PER_GRAM_OF_CHLOROPHYLL).magnitude == 250
     assert result.check(MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
@@ -174,23 +174,23 @@ def test_eq20_with_all_three_values() -> None:
 
 
 def test_eq20_with_two_values(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check pyridine_nucleotide_pool() returns the missing value when provided with Rt and one of NADP/NADPH."""
-    nadp_result = pyridine_nucleotide_pool(
+    """Check pyridine_nucleotide_pool() returns the missing value when provided with Rt and one of NADP+/NADPH."""
+    NADP_result = pyridine_nucleotide_pool(
         NADPH=Q_(37.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
         NADP=None,
         Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
     )
 
-    nadph_result = pyridine_nucleotide_pool(
+    NADPH_result = pyridine_nucleotide_pool(
         NADPH=None,
         NADP=Q_(12.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
         Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
     )
 
-    assert isinstance(nadp_result, dict)
-    assert nadp_result["NADP"] == Q_(12.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
-    assert isinstance(nadph_result, dict)
-    assert nadp_result["NADPH"] == Q_(37.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
+    assert isinstance(NADP_result, dict)
+    assert NADP_result["NADP"] == Q_(12.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
+    assert isinstance(NADPH_result, dict)
+    assert NADPH_result["NADPH"] == Q_(37.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
 
 
 def test_eq20_raises_exception_with_fewer_than_two_values(standard_limits: AssimilationLimitsChloroplast) -> None:
