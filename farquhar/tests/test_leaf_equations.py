@@ -7,9 +7,9 @@ from farquhar.units import *
 
 
 @pytest.fixture
-def standard_limits() -> AssimilationLimits:
+def standard_limits() -> AssimilationLimitsLeaf:
     """Values here are taken from the table provided across pages 88 and 89 of the paper (unless otherwise stated)."""
-    return AssimilationLimits(
+    return AssimilationLimitsLeaf(
         Vcmax=Q_(98, MICROMOLE_FLUX),
         Vomax=Q_(20.58, MICROMOLE_FLUX),
         C=Q_(230, MICROBAR),
@@ -39,7 +39,7 @@ def test_incompatible_units_raise_error_in_eq1() -> None:
         net_assimilation_rate(Vc=Q_(19.11, MICROMOLE_FLUX), Vo=Q_(5.11, JOULE), Rd=Q_(1.1, MICROMOLE_FLUX))
 
 
-def test_eq2(standard_limits: AssimilationLimits) -> None:
+def test_eq2(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check carboxylase_velocity()."""
     result = carboxylation_velocity(standard_limits)
 
@@ -47,7 +47,7 @@ def test_eq2(standard_limits: AssimilationLimits) -> None:
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
 
-def test_eq3(standard_limits: AssimilationLimits) -> None:
+def test_eq3(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check oxygenase_velocity()."""
     result = oxygenation_velocity(standard_limits)
 
@@ -55,7 +55,7 @@ def test_eq3(standard_limits: AssimilationLimits) -> None:
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
 
-def test_eq4(standard_limits: AssimilationLimits) -> None:
+def test_eq4(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check oxygenation_to_carboxylation_ratio()."""
     result = oxygenation_to_carboxylation_ratio(standard_limits)
 
@@ -70,7 +70,7 @@ def test_eq4(standard_limits: AssimilationLimits) -> None:
     assert result == manual_ratio
 
 
-def test_eq5(standard_limits: AssimilationLimits) -> None:
+def test_eq5(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check rate_of_PGA_production()."""
     result = rate_of_PGA_production(standard_limits)
 
@@ -78,7 +78,7 @@ def test_eq5(standard_limits: AssimilationLimits) -> None:
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
 
-def test_eq6(standard_limits: AssimilationLimits) -> None:
+def test_eq6(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check rate_of_NADPH_consumption()."""
     result = rate_of_NADPH_consumption(standard_limits)
 
@@ -86,7 +86,7 @@ def test_eq6(standard_limits: AssimilationLimits) -> None:
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
 
-def test_eq7(standard_limits: AssimilationLimits) -> None:
+def test_eq7(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check rate_of_ATP_consumption()."""
     result = rate_of_ATP_consumption(standard_limits)
 
@@ -94,7 +94,7 @@ def test_eq7(standard_limits: AssimilationLimits) -> None:
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
 
-def test_eq8(standard_limits: AssimilationLimits) -> None:
+def test_eq8(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check potential_rate_of_electron_transport()."""
     result = potential_rate_of_electron_transport(f=standard_limits.f, I=standard_limits.I)
 
@@ -117,7 +117,7 @@ def test_stark_einstein_conversion_handles_different_magnitudes() -> None:
         assert result.magnitude == 1000
 
 
-def test_eq9(standard_limits: AssimilationLimits) -> None:
+def test_eq9(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check carboxylation_velocity_at_RuBP_saturation()."""
     result = carboxylation_velocity_at_RuBP_saturation(k=standard_limits)
 
@@ -131,7 +131,7 @@ def test_eq9(standard_limits: AssimilationLimits) -> None:
     assert result_with_RuBisCo == carboxylation
 
 
-def test_eq10(standard_limits: AssimilationLimits) -> None:
+def test_eq10(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check maximum_carboxylation_rate_by_electron_transport()."""
     result = maximum_carboxylation_rate_by_electron_transport(
         f=standard_limits.f,
@@ -144,7 +144,7 @@ def test_eq10(standard_limits: AssimilationLimits) -> None:
 
 
 # TODO: Can I somehow use the outputs of tests for eqs 9 and 10 here? Would also apply to the end segment of test 9
-def test_eq11(standard_limits: AssimilationLimits) -> None:
+def test_eq11(standard_limits: AssimilationLimitsLeaf) -> None:
     """Check carboxylation_rate_as_min_of_rubp_or_etc()."""
     # We know this to be ~22.94
     RuBP_saturation = carboxylation_velocity_at_RuBP_saturation(k=standard_limits)

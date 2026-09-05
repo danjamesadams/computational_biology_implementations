@@ -1,6 +1,6 @@
 from pint import Quantity
 
-from farquhar.parameters import AssimilationLimits
+from farquhar.parameters import AssimilationLimitsLeaf
 
 
 # Equation 1
@@ -10,7 +10,7 @@ def net_assimilation_rate(*, Vc: Quantity, Vo: Quantity, Rd: Quantity) -> Quanti
 
 
 # Equation 2
-def carboxylation_velocity(k: AssimilationLimits) -> Quantity:
+def carboxylation_velocity(k: AssimilationLimitsLeaf) -> Quantity:
     """Equation 2, Farquhar et al. (1980)"""
     Vc = (
             k.Vcmax *
@@ -22,7 +22,7 @@ def carboxylation_velocity(k: AssimilationLimits) -> Quantity:
 
 
 # Equation 3
-def oxygenation_velocity(k: AssimilationLimits) -> Quantity:
+def oxygenation_velocity(k: AssimilationLimitsLeaf) -> Quantity:
     """Equation 3, Farquhar et al. (1980)"""
     Vo = (
             k.Vomax *
@@ -34,7 +34,7 @@ def oxygenation_velocity(k: AssimilationLimits) -> Quantity:
 
 
 # Equation 4
-def oxygenation_to_carboxylation_ratio(k: AssimilationLimits) -> Quantity:
+def oxygenation_to_carboxylation_ratio(k: AssimilationLimitsLeaf) -> Quantity:
     """Equation 4, Farquhar et al. (1980)"""
     phi = oxygenation_velocity(k) / carboxylation_velocity(k)
 
@@ -42,19 +42,19 @@ def oxygenation_to_carboxylation_ratio(k: AssimilationLimits) -> Quantity:
 
 
 # Equation 5
-def rate_of_PGA_production(k: AssimilationLimits) -> Quantity:
+def rate_of_PGA_production(k: AssimilationLimitsLeaf) -> Quantity:
     """Equation 5, Farquhar et al. (1980)"""
     return (2 * carboxylation_velocity(k)) + (1.5 * oxygenation_velocity(k))
 
 
 # Equation 6
-def rate_of_NADPH_consumption(k: AssimilationLimits) -> Quantity:
+def rate_of_NADPH_consumption(k: AssimilationLimitsLeaf) -> Quantity:
     """Equation 6, Farquhar et al. (1980)"""
     return (2 + (2 * oxygenation_to_carboxylation_ratio(k))) * carboxylation_velocity(k)
 
 
 # Equation 7
-def rate_of_ATP_consumption(k: AssimilationLimits) -> Quantity:
+def rate_of_ATP_consumption(k: AssimilationLimitsLeaf) -> Quantity:
     """Equation 7, Farquhar et al. (1980)"""
     return (3 + (3.5 * oxygenation_to_carboxylation_ratio(k))) * carboxylation_velocity(k)
 
@@ -68,7 +68,7 @@ def potential_rate_of_electron_transport(*, f: Quantity, I: Quantity) -> Quantit
 
 
 # Equation 9
-def carboxylation_velocity_at_RuBP_saturation(k: AssimilationLimits) -> Quantity:
+def carboxylation_velocity_at_RuBP_saturation(k: AssimilationLimitsLeaf) -> Quantity:
     """Equation 9, Farquhar et al. (1980)"""
     Wc = k.Vcmax * (k.C / (k.C + (k.Kc * (1 + k.O / k.Ko))))
 
@@ -76,7 +76,7 @@ def carboxylation_velocity_at_RuBP_saturation(k: AssimilationLimits) -> Quantity
 
 
 # Equation 10
-def maximum_carboxylation_rate_by_electron_transport(*, f: Quantity, I: Quantity, k: AssimilationLimits) -> Quantity:
+def maximum_carboxylation_rate_by_electron_transport(*, f: Quantity, I: Quantity, k: AssimilationLimitsLeaf) -> Quantity:
     """Equation 10, Farquhar et al. (1980)"""
     J = potential_rate_of_electron_transport(f=f, I=I)
     # Denominator is equivalent to original form in the paper: '2 * (2 + (2 * oxygenation_to_carboxylation_ratio(k)))'

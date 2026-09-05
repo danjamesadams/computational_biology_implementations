@@ -4,8 +4,8 @@ from pint import Quantity
 
 
 @dataclass(frozen=True)
-class AssimilationLimits:
-    """Parameters required to calculate equations 2-11."""
+class AssimilationLimitsLeaf:
+    """Parameters required to calculate equations 1-11."""
 
     Vcmax: Quantity
     Vomax: Quantity
