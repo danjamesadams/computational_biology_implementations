@@ -249,3 +249,20 @@ def pyridine_nucleotide_pool(*, NADPH: Quantity | None = None, NADP: Quantity | 
             "NADP": Nt - NADPH,
             "Nt": Nt,
         }
+
+
+# Equation 21
+# Note: if needed in final model, we can retrieve Nt or NADP from equation 20
+def chloroplast_rate_of_nadph_production(*, j: Quantity, NADP: Quantity, Nt: Quantity) -> Quantity:
+    """Equation 21, Farquhar et al. (1980)"""
+    NADPH_production_rate = 0.5 * j * (NADP / Nt)
+
+    return NADPH_production_rate
+
+
+# Equation 22
+def chloroplast_rate_of_nadph_consumption(*, phi: Quantity, vc: Quantity) -> Quantity:
+    """Equation 22, Farquhar et al. (1980)"""
+    NADPH_consumption_rate = (2 * (1 + phi)) * vc
+
+    return NADPH_consumption_rate
