@@ -1,7 +1,7 @@
 import pytest
 from pint import DimensionalityError
 
-from farquhar.equations import *
+from farquhar.equations.leaf import *
 from farquhar.parameters import *
 from farquhar.units import *
 
