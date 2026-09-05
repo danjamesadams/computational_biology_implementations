@@ -71,24 +71,24 @@ def test_eq4(standard_limits: AssimilationLimits) -> None:
 
 
 def test_eq5(standard_limits: AssimilationLimits) -> None:
-    """Check rate_of_pga_production()."""
-    result = rate_of_pga_production(standard_limits)
+    """Check rate_of_PGA_production()."""
+    result = rate_of_PGA_production(standard_limits)
 
     assert result.to(MICROMOLE_FLUX).magnitude == pytest.approx(45.88, abs=0.01)
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
 
 def test_eq6(standard_limits: AssimilationLimits) -> None:
-    """Check rate_of_nadph_consumption()."""
-    result = rate_of_nadph_consumption(standard_limits)
+    """Check rate_of_NADPH_consumption()."""
+    result = rate_of_NADPH_consumption(standard_limits)
 
     assert result.to(MICROMOLE_FLUX).magnitude == pytest.approx(48.44, abs=0.01)
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
 
 def test_eq7(standard_limits: AssimilationLimits) -> None:
-    """Check rate_of_atp_consumption()."""
-    result = rate_of_atp_consumption(standard_limits)
+    """Check rate_of_ATP_consumption()."""
+    result = rate_of_ATP_consumption(standard_limits)
 
     assert result.to(MICROMOLE_FLUX).magnitude == pytest.approx(75.22, abs=0.01)
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
@@ -118,23 +118,17 @@ def test_stark_einstein_conversion_handles_different_magnitudes() -> None:
 
 
 def test_eq9(standard_limits: AssimilationLimits) -> None:
-    """Check carboxylation_velocity_at_rubp_saturation()."""
-    result = carboxylation_velocity_at_rubp_saturation(
-        Vcmax=standard_limits.Vcmax,
-        C=standard_limits.C,
-        Kc=standard_limits.Kc,
-        O=standard_limits.O,
-        Ko=standard_limits.Ko,
-    )
+    """Check carboxylation_velocity_at_RuBP_saturation()."""
+    result = carboxylation_velocity_at_RuBP_saturation(k=standard_limits)
 
     assert result.to(MICROMOLE_FLUX).magnitude == pytest.approx(22.94, abs=0.01)
     assert result.check(f"{MICROMOLE} / {METER} ** 2 / {SECOND}")
 
     # Now check that adding in the RuBisCo 'constant' gives the same value as equation 2
-    result_with_rubisco = result * (standard_limits.R / (standard_limits.R + standard_limits.Kprimer))
+    result_with_RuBisCo = result * (standard_limits.R / (standard_limits.R + standard_limits.Kprimer))
     carboxylation = carboxylation_velocity(standard_limits)
 
-    assert result_with_rubisco == carboxylation
+    assert result_with_RuBisCo == carboxylation
 
 
 def test_eq10(standard_limits: AssimilationLimits) -> None:
@@ -153,22 +147,16 @@ def test_eq10(standard_limits: AssimilationLimits) -> None:
 def test_eq11(standard_limits: AssimilationLimits) -> None:
     """Check carboxylation_rate_as_min_of_rubp_or_etc()."""
     # We know this to be ~22.94
-    rubp_saturation = carboxylation_velocity_at_rubp_saturation(
-        Vcmax=standard_limits.Vcmax,
-        C=standard_limits.C,
-        Kc=standard_limits.Kc,
-        O=standard_limits.O,
-        Ko=standard_limits.Ko,
-    )
+    RuBP_saturation = carboxylation_velocity_at_RuBP_saturation(k=standard_limits)
 
     # We know this to be ~75.95
-    etc_limit = maximum_carboxylation_rate_by_electron_transport(
+    electron_transport_chain_limit = maximum_carboxylation_rate_by_electron_transport(
         f=standard_limits.f,
         I=standard_limits.I,
         k=standard_limits
     )
 
-    result = carboxylation_rate_as_min_of_rubp_or_etc(Wc=rubp_saturation, Jprime=etc_limit)
+    result = carboxylation_rate_as_min_of_RuBP_or_ETC(Wc=RuBP_saturation, Jprime=electron_transport_chain_limit)
 
     assert result == pytest.approx(22.94, abs=0.01)
 
