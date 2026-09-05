@@ -45,19 +45,19 @@ def oxygenation_to_carboxylation_ratio(k: AssimilationLimits) -> Quantity:
 
 
 # Equation 5
-def rate_of_pga_production(k: AssimilationLimits) -> Quantity:
+def rate_of_PGA_production(k: AssimilationLimits) -> Quantity:
     """Equation 5, Farquhar et al. (1980)"""
     return (2 * carboxylation_velocity(k)) + (1.5 * oxygenation_velocity(k))
 
 
 # Equation 6
-def rate_of_nadph_consumption(k: AssimilationLimits) -> Quantity:
+def rate_of_NADPH_consumption(k: AssimilationLimits) -> Quantity:
     """Equation 6, Farquhar et al. (1980)"""
     return (2 + (2 * oxygenation_to_carboxylation_ratio(k))) * carboxylation_velocity(k)
 
 
 # Equation 7
-def rate_of_atp_consumption(k: AssimilationLimits) -> Quantity:
+def rate_of_ATP_consumption(k: AssimilationLimits) -> Quantity:
     """Equation 7, Farquhar et al. (1980)"""
     return (3 + (3.5 * oxygenation_to_carboxylation_ratio(k))) * carboxylation_velocity(k)
 
@@ -71,7 +71,7 @@ def potential_rate_of_electron_transport(*, f: Quantity, I: Quantity) -> Quantit
 
 
 # Equation 9
-def carboxylation_velocity_at_rubp_saturation(k: AssimilationLimits) -> Quantity:
+def carboxylation_velocity_at_RuBP_saturation(k: AssimilationLimits) -> Quantity:
     """Equation 9, Farquhar et al. (1980)"""
     Wc = k.Vcmax * (k.C / (k.C + (k.Kc * (1 + k.O / k.Ko))))
 
@@ -89,7 +89,7 @@ def maximum_carboxylation_rate_by_electron_transport(*, f: Quantity, I: Quantity
 
 
 # Equation 11
-def carboxylation_rate_as_min_of_rubp_or_etc(*, Wc: Quantity, Jprime: Quantity) -> Quantity:
+def carboxylation_rate_as_min_of_RuBP_or_ETC(*, Wc: Quantity, Jprime: Quantity) -> Quantity:
     """Equation 11, Farquhar et al. (1980)"""
     Vc = min(Wc.magnitude, Jprime.magnitude)
 
@@ -124,7 +124,7 @@ def chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum(
 
 # TODO: This is just a specialised version of equation 14 - could refactor
 # Equation 15
-def chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pco2(
+def chloroplast_carboxylation_rate_at_in_vivo_enzyme_concentration_as_minimum_at_saturating_pCO2(
         c: AssimilationLimitsChloroplast
 ) -> Quantity:
     """Equation 15, Farquhar et al. (1980)"""
@@ -207,7 +207,7 @@ def chloroplast_oxygenation_velocity(*, phi: Quantity, vc: Quantity) -> Quantity
 
 
 # Equation 19
-def phosphoglycerate_pool(*, Rt: Quantity, Rp: Quantity) -> Quantity:
+def PGA_pool(*, Rt: Quantity, Rp: Quantity) -> Quantity:
     """Equation 19, Farquhar et al. (1980)"""
     pga = 2 * (Rp - Rt)  # Refactored to avoid unnecessary computation
 
@@ -252,8 +252,8 @@ def pyridine_nucleotide_pool(*, NADPH: Quantity | None = None, NADP: Quantity | 
 
 
 # Equation 21
-# Note: if needed in final model, we can retrieve Nt or NADP from equation 20
-def chloroplast_rate_of_nadph_production(*, j: Quantity, NADP: Quantity, Nt: Quantity) -> Quantity:
+# Note: if needed in final model, we can retrieve Nt or NADP+ from equation 20
+def chloroplast_rate_of_NADPH_production(*, j: Quantity, NADP: Quantity, Nt: Quantity) -> Quantity:
     """Equation 21, Farquhar et al. (1980)"""
     NADPH_production_rate = 0.5 * j * (NADP / Nt)
 
@@ -261,7 +261,7 @@ def chloroplast_rate_of_nadph_production(*, j: Quantity, NADP: Quantity, Nt: Qua
 
 
 # Equation 22
-def chloroplast_rate_of_nadph_consumption(*, phi: Quantity, vc: Quantity) -> Quantity:
+def chloroplast_rate_of_NADPH_consumption(*, phi: Quantity, vc: Quantity) -> Quantity:
     """Equation 22, Farquhar et al. (1980)"""
     NADPH_consumption_rate = (2 * (1 + phi)) * vc
 
