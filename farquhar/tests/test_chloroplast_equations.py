@@ -64,15 +64,15 @@ def test_eq14(standard_limits: AssimilationLimitsChloroplast) -> None:
 
 
 def test_eq15(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check carboxylation_rate_as_minimum_at_saturating_pCO2()."""
-    result = carboxylation_rate_as_minimum_at_saturating_pCO2(standard_limits)
+    """Check maximum_carboxylation_rate_at_saturating_pCO2()."""
+    result = maximum_carboxylation_rate_at_saturating_pCO2(standard_limits)
 
     assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(217.5, abs=0.01)
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
 
     # If we change the value of Rt to be significantly lower, this should then select kc * Rt instead of kc * Et:
     low_RuBP = dataclasses.replace(standard_limits, Rt=Q_(10, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL))
-    result_low_RuBP = carboxylation_rate_as_minimum_at_saturating_pCO2(low_RuBP)
+    result_low_RuBP = maximum_carboxylation_rate_at_saturating_pCO2(low_RuBP)
 
     assert result_low_RuBP.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude < result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude
 
