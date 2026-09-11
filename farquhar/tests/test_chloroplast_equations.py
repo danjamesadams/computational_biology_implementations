@@ -30,6 +30,7 @@ def test_limits_chosen_match_calculation_listed_on_p81(standard_limits: Assimila
     # The paper rounds this value to the nearest integer, so I have done the same for completeness
     assert result.magnitude == pytest.approx(218, abs=0.5)
     assert result.check(f"{MICROMOLE} / {ureg.gram_chlorophyll} / {SECOND}")
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
 
 
 # It makes sense to test equation 13 first as equation 12 depends on it directly.
