@@ -32,7 +32,7 @@ def carboxylation_rate_as_minimum(*, kprimec: Quantity, c: AssimilationLimitsChl
 
 # TODO: This is just a specialised version of equation 14 - could refactor
 # Equation 15
-def carboxylation_rate_as_minimum_at_saturating_pCO2(c: AssimilationLimitsChloroplast) -> Quantity:
+def maximum_carboxylation_rate_at_saturating_pCO2(c: AssimilationLimitsChloroplast) -> Quantity:
     """Equation 15, Farquhar et al. (1980)"""
     vcmax = min(c.kc * c.Rt, c.kc * c.Et)
 
