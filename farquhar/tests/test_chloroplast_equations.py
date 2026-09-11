@@ -20,6 +20,7 @@ def standard_limits() -> AssimilationLimitsChloroplast:
         Et=Q_(87, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
         ko=Q_(0.525, PER_SECOND),
         Rp=Q_(300, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        m=Q_(436, MICROMOLE_CHLOROPHYLL_FLUX),
     )
 
 
@@ -192,3 +193,99 @@ def test_eq20_raises_exception_with_fewer_than_two_values(standard_limits: Assim
     """Check pyridine_nucleotide_pool() raises an exception with too few inputs."""
     with pytest.raises(ValueError):
         pyridine_nucleotide_pool(NADPH=None, NADP=None, Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL))
+
+
+def test_eq21() -> None:
+    """Check rate_of_NADPH_production()."""
+    # Values chosen to match equation 20
+    result = rate_of_NADPH_production(
+        j=Q_(235, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL),  # Value chosen to be roughly half of jmax
+        NADP=Q_(12.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)
+    )
+
+    assert result.to(ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL).magnitude == 29.375
+    assert result.check(ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL)
+
+
+def test_eq22() -> None:
+    """Check rate_of_NADPH_consumption()."""
+    # Values taken from those derived by equation 18 (depending on equations 12 and 17)
+    result = rate_of_NADPH_consumption(phi=Q_(0.27, DIMENSIONLESS), vc=Q_(102.4, MICROMOLE_CHLOROPHYLL_FLUX))
+
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == 260.096
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+
+def test_eq23() -> None:
+    """Check pyridine_nucleotide_equilibrium_identity()."""
+    # First check that the equation holds true with appropriate values
+    result = pyridine_nucleotide_equilibrium_identity(
+        NADPH=Q_(37.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        phi=Q_(0.27, DIMENSIONLESS),  # Value used from paper
+        vc=Q_(50.9, MICROMOLE_CHLOROPHYLL_FLUX),  # Value used from equation 14 test
+        j=Q_(1037, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL)
+    )
+
+    assert result
+
+    # Next check that the equation returns false when the equivalence does not hold
+    with pytest.raises(ValueError):
+        pyridine_nucleotide_equilibrium_identity(
+            NADPH=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+            Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+            phi=Q_(0.27, DIMENSIONLESS),
+            vc=Q_(102.39, MICROMOLE_CHLOROPHYLL_FLUX),
+            j=Q_(1037, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL)
+        )
+
+
+def test_eq24() -> None:
+    """Check rate_of_PGA_production()."""
+    result = rate_of_PGA_production(phi=Q_(0.27, DIMENSIONLESS), vc=Q_(102.39, MICROMOLE_CHLOROPHYLL_FLUX))
+
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(246.25, abs=0.01)
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+
+def test_eq25(standard_limits: AssimilationLimitsChloroplast) -> None:
+    """Check rate_of_PGA_reduction()."""
+    result = rate_of_PGA_reduction(
+        PGA=Q_(25, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        Rp=standard_limits.Rp,
+        NADPH=Q_(37.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        m=standard_limits.m,
+    )
+
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == 13.625
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+
+def test_eq26(standard_limits) -> None:
+    """Check PGA_equilibrium_identity()."""
+    # First check that the equation holds true with appropriate values
+    result = PGA_equilibrium_identity(
+        phi=Q_(0.27, DIMENSIONLESS),
+        vc=Q_(50.9, MICROMOLE_CHLOROPHYLL_FLUX),
+        Rt=standard_limits.Rt,
+        Rp=standard_limits.Rp,
+        NADPH=Q_(33.72, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        m=standard_limits.m,
+    )
+
+    assert result
+
+    # Next check that the equation returns false when the equivalence does not hold
+    with pytest.raises(ValueError):
+        PGA_equilibrium_identity(
+            phi=Q_(0.27, DIMENSIONLESS),
+            vc=Q_(50.9, MICROMOLE_CHLOROPHYLL_FLUX),
+            Rt=standard_limits.Rt,
+            Rp=standard_limits.Rp,
+            NADPH=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+            Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+            m=standard_limits.m,
+        )
