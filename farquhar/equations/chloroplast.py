@@ -4,6 +4,7 @@ from math import isclose
 from pint import Quantity
 
 from farquhar.parameters import AssimilationLimitsChloroplast
+from farquhar.units import ELECTRONS_PER_CARBOXYLATION, Q_
 
 
 # Equation 12
@@ -30,7 +31,6 @@ def carboxylation_rate_as_minimum(*, kprimec: Quantity, c: AssimilationLimitsChl
     return vc
 
 
-# TODO: This is just a specialised version of equation 14 - could refactor
 # Equation 15
 def maximum_carboxylation_rate_at_saturating_pCO2(c: AssimilationLimitsChloroplast) -> Quantity:
     """Equation 15, Farquhar et al. (1980)"""
@@ -172,3 +172,59 @@ def rate_of_NADPH_consumption(*, phi: Quantity, vc: Quantity) -> Quantity:
     NADPH_consumption_rate = (2 * (1 + phi)) * vc
 
     return NADPH_consumption_rate
+
+
+# Equation 23
+def pyridine_nucleotide_equilibrium_identity(
+        *, NADPH: Quantity, Nt: Quantity, phi: Quantity, vc: Quantity, j: Quantity
+) -> bool:
+    """Equation 23, Farquhar et al. (1980)"""
+    left_fraction = NADPH / Nt
+
+    # Implicit in the paper is that the coefficient of 4 is actually a stoichiometric constant of four electron-
+    #  equivalents required per CO2 carboxylated, as opposed to the dimensionless numbers that appear on page. This
+    #  will have also been the case with the leaf equations, but it works out there due to the other input units.
+    electron_demand_per_carboxylation = Q_(4, ELECTRONS_PER_CARBOXYLATION) * (1 + phi)
+    right_fraction = 1 - ((electron_demand_per_carboxylation * vc) / j)
+
+    # Worth noting here that there are many ways we can balance this - as j tends to infinity (light becomes no issue),
+    #  the right-hand side of the equation will approach 1, (Nt is almost all NADPH and no NADP+). However, it is
+    #  interesting that if j is sufficiently small that the rest of the right-hand side is >1, then we are left with a
+    #  negative number, which does not make any sense.
+
+    if not isclose(left_fraction.magnitude, right_fraction.magnitude, rel_tol=1E-3):
+        raise ValueError(f"{NADPH}/{Nt} ({left_fraction}) != ({right_fraction}) 1 - (4 + 4({phi}))({vc}/{j})")
+
+    return True
+
+
+# Equation 24
+def rate_of_PGA_production(*, phi: Quantity, vc: Quantity) -> Quantity:
+    """Equation 24, Farquhar et al. (1980)"""
+    PGA_production_rate = (2 + (1.5 * phi)) * vc
+
+    return PGA_production_rate
+
+
+# Equation 25
+def rate_of_PGA_reduction(*, PGA: Quantity, Rp: Quantity, NADPH: Quantity, Nt: Quantity, m: Quantity) -> Quantity:
+    """Equation 25, Farquhar et al. (1980)"""
+    PGA_reduction_rate = (PGA / (2 * Rp)) * (NADPH / Nt) * m
+
+    return PGA_reduction_rate
+
+
+# Equation 26
+def PGA_equilibrium_identity(
+        *, phi: Quantity, vc: Quantity, Rt: Quantity, Rp: Quantity, NADPH: Quantity, Nt: Quantity, m: Quantity
+) -> bool:
+    """Equation 26, Farquhar et al. (1980)"""
+    left_fraction = rate_of_PGA_production(phi=phi, vc=vc)
+    right_fraction = (1 - (Rt / Rp)) * (NADPH / Nt) * m
+
+    if not isclose(left_fraction.magnitude, right_fraction.magnitude, rel_tol=1E-3):
+        raise ValueError(
+            f"(2 + 1.5({phi}))({vc}) ({left_fraction}) != ({right_fraction}) (1 - {Rt}/{Rp})({NADPH}/{Nt})({m})"
+        )
+
+    return True
