@@ -36,6 +36,7 @@ ureg.define("mole_photons = [light_quanta]")
 # Derived units
 ELECTRON_FLUX_AREA = ureg.microelectron_equivalent / METER ** 2 / SECOND
 ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL = ureg.microelectron_equivalent / ureg.gram_chlorophyll / SECOND
+ELECTRONS_PER_CARBOXYLATION = ureg.microelectron_equivalent / ureg.micromole
 ENERGY_PER_MOLE = JOULE / MOLE
 ENERGY_PER_MOLE_PER_KELVIN = ENERGY_PER_MOLE / KELVIN
 MICROMOLE_CHLOROPHYLL_FLUX = MICROMOLE / ureg.gram_chlorophyll / SECOND
