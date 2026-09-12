@@ -228,3 +228,57 @@ def PGA_equilibrium_identity(
         )
 
     return True
+
+
+# Equation 28
+def maximum_carboxylation_rate(*, j: Quantity, phi: Quantity) -> Quantity:
+    """Equation 28, Farquhar et al. (1980)"""
+    electrons_per_carboxylation = Q_(4, ELECTRONS_PER_CARBOXYLATION) * (1 + phi)
+    jprime = j / electrons_per_carboxylation
+
+    return jprime
+
+
+# Equation 29
+def maximum_allowed_rate_of_PGA_reduction(*, m: Quantity, phi: Quantity) -> Quantity:
+    """Equation 29, Farquhar et al. (1980)"""
+    mprime = m / (2 + (1.5 * phi))
+
+
+    return mprime
+
+
+# Equation 27
+def total_RuBP_concentration(*, Rp: Quantity, vc: Quantity, jprime: Quantity, mprime: Quantity) -> Quantity:
+    """Equation 27, Farquhar et al. (1980)"""
+    Rt = (1 - ((vc / (1 - vc / jprime)) * (1 / mprime))) * Rp
+
+    return Rt
+
+
+# Equation 30
+pass
+
+
+# Equation 31
+pass
+
+
+# Equation 32
+pass
+
+
+# Equation 33
+pass
+
+
+# Equation 34
+pass
+
+
+# Equation 35
+pass
+
+
+# Equation 36
+pass
