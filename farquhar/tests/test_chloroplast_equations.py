@@ -337,27 +337,57 @@ def test_eq27(standard_limits) -> None:
 
     assert result.to(MICROMOLE_PER_GRAM_OF_CHLOROPHYLL).magnitude == pytest.approx(1139.73, abs=0.01)
 
-#
-# def test_eq30() -> None:
-#     """Check """
-#     raise NotImplementedError
-#
-#
-# def test_eq31() -> None:
-#     """Check """
-#     raise NotImplementedError
-#
-#
-# def test_eq32() -> None:
-#     """Check """
-#     raise NotImplementedError
-#
-#
-# def test_eq33() -> None:
-#     """Check """
-#     raise NotImplementedError
-#
-#
+
+def test_eq31(standard_limits) -> None:
+    """Check carboxylation_rate_if_acceptors_were_only_limitation()."""
+    # First generate k'c to feed into the actual equation of interest (as in eqs 12-14 and 18).
+    kprimec = turnover_number_at_carboxylation_site(standard_limits)
+
+    result = carboxylation_rate_if_acceptors_were_only_limitation(
+        kprimec=kprimec,
+        Rp=standard_limits.Rp,
+    )
+
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(175.53, abs=0.01)
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+
+def test_eq30(standard_limits) -> None:
+    """Check carboxylation_rate_from_RuBP_pool_balance()."""
+    # Values used in tests for equation 27 and 28.
+    jprime = maximum_carboxylation_rate(
+        j=Q_(235, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL),  # Value chosen to be half of jmax
+        phi=Q_(0.27, DIMENSIONLESS),
+    )
+
+    # Values used in tests for equation 27 and 29.
+    mprime = maximum_allowed_rate_of_PGA_reduction(
+        m=standard_limits.m,
+        phi=Q_(0.27, DIMENSIONLESS),
+    )
+
+    # Values used in tests for eqs 12-14, 18 and 31.
+    kprimec = turnover_number_at_carboxylation_site(standard_limits)
+    p = carboxylation_rate_if_acceptors_were_only_limitation(
+        kprimec=kprimec,
+        Rp=standard_limits.Rp,
+    )
+
+    result = carboxylation_rate_from_RuBP_pool_balance(jprime=jprime, mprime=mprime, p=p)
+
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(35.07, abs=0.01)
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+    # Increasing the value of any parameter should increase the carboxylation rate
+    larger_j = carboxylation_rate_from_RuBP_pool_balance(jprime=Q_(50, MICROMOLE_CHLOROPHYLL_FLUX), mprime=mprime, p=p)
+    larger_m = carboxylation_rate_from_RuBP_pool_balance(jprime=jprime, mprime=Q_(200, MICROMOLE_CHLOROPHYLL_FLUX), p=p)
+    larger_p = carboxylation_rate_from_RuBP_pool_balance(
+        jprime=jprime, mprime=mprime, p=Q_(200, MICROMOLE_CHLOROPHYLL_FLUX)
+    )
+
+    assert all(increased_parameter > result for increased_parameter in (larger_j, larger_m, larger_p))
+
+
 # def test_eq34() -> None:
 #     """Check """
 #     raise NotImplementedError
