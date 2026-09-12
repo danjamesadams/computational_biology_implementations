@@ -256,20 +256,43 @@ def total_RuBP_concentration(*, Rp: Quantity, vc: Quantity, jprime: Quantity, mp
     return Rt
 
 
-# Equation 30
-pass
-
-
 # Equation 31
-pass
+def carboxylation_rate_if_acceptors_were_only_limitation(*, kprimec: Quantity, Rp: Quantity) -> Quantity:
+    """Equation 31, Farquhar et al. (1980)"""
+    p = kprimec * Rp
+
+    return p
 
 
-# Equation 32
-pass
+# Equations 30, 32 and 33
+def carboxylation_rate_from_RuBP_pool_balance(*, jprime: Quantity, mprime: Quantity, p: Quantity) -> Quantity:
+    """
+    Equations 30, 32 and 33, Farquhar et al. (1980)
 
+    This equation takes the form of a quadratic and will thus return (at most) two possible solutions. Plugging it into
+    the quadratic formula will allow us to solve for vc, though that means this function is the only one (so far) to
+    differ meaningfully from the equation denoted in the paper.
 
-# Equation 33
-pass
+    This function integrates the three equations into a single one that takes in the input values and returns the
+    solution as the minimum of the two solutions.
+    """
+    # Equation (for reference):
+    # (v_c)^2 - (j' + p + (j'p / m'))v_c + j'p = 0
+
+    a = 1  # Coefficient on the squared component (unused but here for completeness)
+    b = -(jprime + p + jprime * (p / mprime))  # Coefficient on the component to the first
+    c = jprime * p  # The constant
+
+    discriminant = b ** 2 - 4 * c   # a = 1, so we can simplify
+    sqrt_discriminant = discriminant ** 0.5
+
+    # Again as a = 1 we can simplify the denominator
+    negative = (-b - sqrt_discriminant) / 2
+    positive = (-b + sqrt_discriminant) / 2
+
+    vc = min(negative, positive)
+
+    return vc
 
 
 # Equation 34
