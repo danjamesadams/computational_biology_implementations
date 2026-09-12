@@ -289,3 +289,85 @@ def test_eq26(standard_limits) -> None:
             Nt=Q_(50, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
             m=standard_limits.m,
         )
+
+
+# As equation 27 depends directly on equations 28 and 29, it makes sense to test those first
+def test_eq28() -> None:
+    """Check maximum_carboxylation_rate()."""
+    result = maximum_carboxylation_rate(
+        j=Q_(235, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL),  # Value chosen to be half of jmax
+        phi=Q_(0.27, DIMENSIONLESS),
+    )
+
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(46.26, abs=0.01)
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+
+def test_eq29(standard_limits) -> None:
+    """Check maximum_allowed_rate_of_PGA_reduction()"""
+    result = maximum_allowed_rate_of_PGA_reduction(
+        m=standard_limits.m,
+        phi=Q_(0.27, DIMENSIONLESS),
+    )
+
+    assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(181.29, abs=0.01)
+    assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+
+def test_eq27(standard_limits) -> None:
+    """Check total_RuBP_concentration()."""
+    # Values used in test for equation 28
+    jprime = maximum_carboxylation_rate(
+        j=Q_(235, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL),  # Value chosen to be half of jmax
+        phi=Q_(0.27, DIMENSIONLESS),
+    )
+
+    # Values used in test for equation 29
+    mprime = maximum_allowed_rate_of_PGA_reduction(
+        m=standard_limits.m,
+        phi=Q_(0.27, DIMENSIONLESS),
+    )
+
+    result = total_RuBP_concentration(
+        Rp=standard_limits.Rp,
+        vc=Q_(50.9, MICROMOLE_CHLOROPHYLL_FLUX),
+        jprime=jprime,
+        mprime=mprime,
+    )
+
+    assert result.to(MICROMOLE_PER_GRAM_OF_CHLOROPHYLL).magnitude == pytest.approx(1139.73, abs=0.01)
+
+#
+# def test_eq30() -> None:
+#     """Check """
+#     raise NotImplementedError
+#
+#
+# def test_eq31() -> None:
+#     """Check """
+#     raise NotImplementedError
+#
+#
+# def test_eq32() -> None:
+#     """Check """
+#     raise NotImplementedError
+#
+#
+# def test_eq33() -> None:
+#     """Check """
+#     raise NotImplementedError
+#
+#
+# def test_eq34() -> None:
+#     """Check """
+#     raise NotImplementedError
+#
+#
+# def test_eq35() -> None:
+#     """Check """
+#     raise NotImplementedError
+#
+#
+# def test_eq36() -> None:
+#     """Check """
+#     raise NotImplementedError
