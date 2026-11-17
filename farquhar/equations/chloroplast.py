@@ -325,20 +325,20 @@ def carboxylation_rate_at_perfect_coupling(*, jprime: Quantity, p: Quantity) -> 
 
 
 # Equation 35
-def arrhenius(*, parameter: Quantity, E: Quantity, Rbar: Quantity, T: Quantity) -> Quantity:
+def arrhenius(*, parameter: Quantity, E: Quantity, Ru: Quantity, T: Quantity) -> Quantity:
     """Equation 35, Farquhar et al. (1980)"""
     REFERENCE_TEMPERATURE = Q_(298, KELVIN)
 
-    return parameter * exp((((T - REFERENCE_TEMPERATURE) * E)/(REFERENCE_TEMPERATURE * Rbar * T)))
+    return parameter * exp((((T - REFERENCE_TEMPERATURE) * E)/(REFERENCE_TEMPERATURE * Ru * T)))
 
 
 # Equation 36
 def light_saturated_potential_rate_of_electron_transport(
-        *, E: Quantity, Rbar: Quantity, T: Quantity, S: Quantity, H: Quantity
+        *, E: Quantity, Ru: Quantity, T: Quantity, S: Quantity, H: Quantity
 ) -> Quantity:
     """Equation 36, Farquhar et al. (1980)"""
-    numerator = arrhenius(parameter=Q_(483, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL), E=E, Rbar=Rbar, T=T)
-    denominator = 1 + exp(((S * T) - H) / (Rbar * T))
+    numerator = arrhenius(parameter=Q_(483, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL), E=E, Ru=Ru, T=T)
+    denominator = 1 + exp(((S * T) - H) / (Ru * T))
 
     # Obviously programmatically redundant to do it like this, but it keeps the variables clear
     jmax = numerator / denominator

@@ -414,7 +414,7 @@ def test_eq35_does_not_change_parameter_value_at_reference_temperature() -> None
     result = arrhenius(
         parameter=Q_(100, DIMENSIONLESS),
         E=Q_(37000, ENERGY_PER_MOLE),
-        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        Ru=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
         T=Q_(298, KELVIN)  # Value used by the paper for 'standard temperature'
     )
 
@@ -429,7 +429,7 @@ def test_eq35_consistent_with_papers_q10_table(E: float, paper_q10: float) -> No
     result = arrhenius(
         parameter=PARAMETER,
         E=Q_(E, ENERGY_PER_MOLE),
-        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        Ru=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
         T=Q_(308, KELVIN)
     )
     ratio = result.to(MICROMOLE_FLUX).magnitude / PARAMETER.magnitude
@@ -442,7 +442,7 @@ def test_eq36() -> None:
     # A number of these values are solely provided and used in this equation
     result = light_saturated_potential_rate_of_electron_transport(
         E=Q_(3.7E4, ENERGY_PER_MOLE),
-        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        Ru=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
         T=Q_(298, KELVIN),  # ~25ºC in K
         S=Q_(710, JOULE_PER_KELVIN_PER_MOLE),
         H=Q_(2.2E5, ENERGY_PER_MOLE),
@@ -454,7 +454,7 @@ def test_eq36() -> None:
     # Next test that the reaction rate increases with heat (Q10 provided in the paper is 1.65)
     result_colder = light_saturated_potential_rate_of_electron_transport(
         E=Q_(3.7E4, ENERGY_PER_MOLE),
-        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        Ru=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
         T=Q_(288, KELVIN),  # ~15ºC in K
         S=Q_(710, JOULE_PER_KELVIN_PER_MOLE),
         H=Q_(2.2E5, ENERGY_PER_MOLE),
@@ -462,7 +462,7 @@ def test_eq36() -> None:
 
     result_hotter = light_saturated_potential_rate_of_electron_transport(
         E=Q_(3.7E4, ENERGY_PER_MOLE),
-        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        Ru=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
         T=Q_(308, KELVIN),  # ~35ºC in K
         S=Q_(710, JOULE_PER_KELVIN_PER_MOLE),
         H=Q_(2.2E5, ENERGY_PER_MOLE),
