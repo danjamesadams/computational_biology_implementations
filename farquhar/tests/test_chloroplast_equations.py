@@ -378,7 +378,8 @@ def test_eq30(standard_limits) -> None:
     assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(35.07, abs=0.01)
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
 
-    # Increasing the value of any parameter should increase the carboxylation rate
+    # Increasing the value of any parameter should increase the carboxylation rate. For reference, the original values
+    #  are: j' ~= 46, m' ~= 181 and p ~= 176
     larger_j = carboxylation_rate_from_RuBP_pool_balance(jprime=Q_(50, MICROMOLE_CHLOROPHYLL_FLUX), mprime=mprime, p=p)
     larger_m = carboxylation_rate_from_RuBP_pool_balance(jprime=jprime, mprime=Q_(200, MICROMOLE_CHLOROPHYLL_FLUX), p=p)
     larger_p = carboxylation_rate_from_RuBP_pool_balance(
@@ -388,16 +389,83 @@ def test_eq30(standard_limits) -> None:
     assert all(increased_parameter > result for increased_parameter in (larger_j, larger_m, larger_p))
 
 
-# def test_eq34() -> None:
-#     """Check """
-#     raise NotImplementedError
-#
-#
-# def test_eq35() -> None:
-#     """Check """
-#     raise NotImplementedError
-#
-#
-# def test_eq36() -> None:
-#     """Check """
-#     raise NotImplementedError
+def test_eq34(standard_limits) -> None:
+    """Check carboxylation_rate_at_perfect_coupling()."""
+    # Values used in tests for equation 27 and 28.
+    jprime = maximum_carboxylation_rate(
+        j=Q_(235, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL),  # Value chosen to be half of jmax
+        phi=Q_(0.27, DIMENSIONLESS),
+    )
+
+    # Values used in tests for eqs 12-14, 18 and 31.
+    kprimec = turnover_number_at_carboxylation_site(standard_limits)
+    p = carboxylation_rate_if_acceptors_were_only_limitation(
+        kprimec=kprimec,
+        Rp=standard_limits.Rp,
+    )
+
+    result = carboxylation_rate_at_perfect_coupling(jprime=jprime, p=p)
+
+    assert result.magnitude == pytest.approx(46.25, abs=0.1)
+
+
+def test_eq35_does_not_change_parameter_value_at_reference_temperature() -> None:
+    """Check arrhenius()."""
+    result = arrhenius(
+        parameter=Q_(100, DIMENSIONLESS),
+        E=Q_(37000, ENERGY_PER_MOLE),
+        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        T=Q_(298, KELVIN)  # Value used by the paper for 'standard temperature'
+    )
+
+    assert result.to(DIMENSIONLESS).magnitude == pytest.approx(100, abs=1e-9)
+
+
+@pytest.mark.parametrize("E, paper_q10", [(37000, 1.65), (58250, 2.21)])
+def test_eq35_consistent_with_papers_q10_table(E: float, paper_q10: float) -> None:
+    """Check arrhenius() using values provided in 'symbols, units, normal values' table."""
+    PARAMETER = Q_(100, MICROMOLE_FLUX)
+
+    result = arrhenius(
+        parameter=PARAMETER,
+        E=Q_(E, ENERGY_PER_MOLE),
+        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        T=Q_(308, KELVIN)
+    )
+    ratio = result.to(MICROMOLE_FLUX).magnitude / PARAMETER.magnitude
+
+    assert ratio == pytest.approx(paper_q10, rel=0.04)
+
+
+def test_eq36() -> None:
+    """Check light_saturated_potential_rate_of_electron_transport()."""
+    # A number of these values are solely provided and used in this equation
+    result = light_saturated_potential_rate_of_electron_transport(
+        E=Q_(3.7E4, ENERGY_PER_MOLE),
+        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        T=Q_(298, KELVIN),  # ~25ºC in K
+        S=Q_(710, JOULE_PER_KELVIN_PER_MOLE),
+        H=Q_(2.2E5, ENERGY_PER_MOLE),
+    )
+
+    assert result.magnitude == pytest.approx(467, abs=0.5)
+
+
+    # Next test that the reaction rate increases with heat (Q10 provided in the paper is 1.65)
+    result_colder = light_saturated_potential_rate_of_electron_transport(
+        E=Q_(3.7E4, ENERGY_PER_MOLE),
+        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        T=Q_(288, KELVIN),  # ~15ºC in K
+        S=Q_(710, JOULE_PER_KELVIN_PER_MOLE),
+        H=Q_(2.2E5, ENERGY_PER_MOLE),
+    )
+
+    result_hotter = light_saturated_potential_rate_of_electron_transport(
+        E=Q_(3.7E4, ENERGY_PER_MOLE),
+        Rbar=Q_(8.314, JOULE_PER_KELVIN_PER_MOLE),
+        T=Q_(308, KELVIN),  # ~35ºC in K
+        S=Q_(710, JOULE_PER_KELVIN_PER_MOLE),
+        H=Q_(2.2E5, ENERGY_PER_MOLE),
+    )
+
+    assert result_hotter > result > result_colder
