@@ -1,10 +1,10 @@
 from dataclasses import dataclass
-from math import isclose
+from numpy import isclose, exp
 
 from pint import Quantity
 
 from farquhar.parameters import AssimilationLimitsChloroplast
-from farquhar.units import ELECTRONS_PER_CARBOXYLATION, Q_
+from farquhar.units import ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL, ELECTRONS_PER_CARBOXYLATION, KELVIN, Q_
 
 
 # Equation 12
@@ -77,7 +77,7 @@ def turnover_ratio(
         left_fraction = Vomax / Vcmax
         right_fraction = ko / kc
 
-        if not isclose(left_fraction, right_fraction, rel_tol=1E-3):
+        if not isclose(left_fraction, right_fraction, rtol=1E-3):
             raise ValueError(f"Equation not true: {Vomax}/{Vcmax} ({left_fraction}) != ({right_fraction}) {ko}/{kc}")
 
         # Provided the equations are approximately equal, return the values as they are without raising an exception
@@ -133,7 +133,7 @@ def pyridine_nucleotide_pool(*, NADPH: Quantity | None = None, NADP: Quantity | 
     # When both are provided, verify the equation and return the values
     if NADPH is not None and NADP is not None:
         total = NADP + NADPH
-        if not isclose(total.magnitude, Nt.magnitude, rel_tol=1E-3):
+        if not isclose(total.magnitude, Nt.magnitude, rtol=1E-3):
             raise ValueError(f"Equation not true: {NADPH} + {NADP} ({total}) != {Nt}")
 
         return {
@@ -192,7 +192,7 @@ def pyridine_nucleotide_equilibrium_identity(
     #  interesting that if j is sufficiently small that the rest of the right-hand side is >1, then we are left with a
     #  negative number, which does not make any sense.
 
-    if not isclose(left_fraction.magnitude, right_fraction.magnitude, rel_tol=1E-3):
+    if not isclose(left_fraction.magnitude, right_fraction.magnitude, rtol=1E-3):
         raise ValueError(f"{NADPH}/{Nt} ({left_fraction}) != ({right_fraction}) 1 - (4 + 4({phi}))({vc}/{j})")
 
     return True
@@ -222,7 +222,7 @@ def PGA_equilibrium_identity(
     left_fraction = rate_of_PGA_production(phi=phi, vc=vc)
     right_fraction = (1 - (Rt / Rp)) * (NADPH / Nt) * m
 
-    if not isclose(left_fraction.magnitude, right_fraction.magnitude, rel_tol=1E-3):
+    if not isclose(left_fraction.magnitude, right_fraction.magnitude, rtol=1E-3):
         raise ValueError(
             f"(2 + 1.5({phi}))({vc}) ({left_fraction}) != ({right_fraction}) (1 - {Rt}/{Rp})({NADPH}/{Nt})({m})"
         )
@@ -296,12 +296,51 @@ def carboxylation_rate_from_RuBP_pool_balance(*, jprime: Quantity, mprime: Quant
 
 
 # Equation 34
-pass
+def carboxylation_rate_at_perfect_coupling(*, jprime: Quantity, p: Quantity) -> Quantity:
+    """
+    Equation 34, Farquhar et al. (1980)
+
+    As a simplified version of the function for equations 30, 32 and 33, this equation once again takes the form of a
+    quadratic and will thus return (at most) two possible solutions. Plugging it into the quadratic formula will allow
+    us to solve for vc, though that means this function is the second to differ meaningfully from the equation denoted
+    in the paper.
+    """
+    # Equation provided for reference: (v_c - j')(v_c - p) = 0
+    # Expands to: v_c^2 -v_c(j' + p) - j'p = 0
+
+    a = 1  # Coefficient on the squared component (unused but here for completeness)
+    b = -(jprime + p)  # Coefficient on the component to the first
+    c = jprime * p  # The constant
+
+    discriminant = b ** 2 - 4 * c   # a = 1, so we can simplify
+    sqrt_discriminant = discriminant ** 0.5
+
+    # Again as a = 1 we can simplify the denominator
+    negative = (-b - sqrt_discriminant) / 2
+    positive = (-b + sqrt_discriminant) / 2
+
+    vc = min(negative, positive)
+
+    return vc
 
 
 # Equation 35
-pass
+def arrhenius(*, parameter: Quantity, E: Quantity, Rbar: Quantity, T: Quantity) -> Quantity:
+    """Equation 35, Farquhar et al. (1980)"""
+    REFERENCE_TEMPERATURE = Q_(298, KELVIN)
+
+    return parameter * exp((((T - REFERENCE_TEMPERATURE) * E)/(REFERENCE_TEMPERATURE * Rbar * T)))
 
 
 # Equation 36
-pass
+def light_saturated_potential_rate_of_electron_transport(
+        *, E: Quantity, Rbar: Quantity, T: Quantity, S: Quantity, H: Quantity
+) -> Quantity:
+    """Equation 36, Farquhar et al. (1980)"""
+    numerator = arrhenius(parameter=Q_(483, ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL), E=E, Rbar=Rbar, T=T)
+    denominator = 1 + exp(((S * T) - H) / (Rbar * T))
+
+    # Obviously programmatically redundant to do it like this, but it keeps the variables clear
+    jmax = numerator / denominator
+
+    return jmax
