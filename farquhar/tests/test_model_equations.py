@@ -80,3 +80,34 @@ def test_eq40() -> None:
 
     assert result.to(MICROMOLE_FLUX).magnitude == pytest.approx(18.75, abs=0.5)
     assert result.check(MICROMOLE_FLUX)
+
+
+def test_eq41() -> None:
+    """Check dependence_of_assimilation_rate_on_intercellular_CO2()."""
+    # All values taken from the table on pages 88-89
+    result = dependence_of_assimilation_rate_on_intercellular_CO2(
+        Vcmax=Q_(98, MICROMOLE_FLUX),
+        Gamma_star=Q_(230, MICROBAR),  # Algebraically convenient to equate Gamma star to C, according to p86
+        Kc=Q_(460, MICROBAR),
+        O=Q_(210, MILLIBAR),
+        Ko=Q_(330, MILLIBAR),
+        C=Q_(230, MICROBAR),
+    )
+
+    assert result.to(ASSIMILATION_CARBON_DEPENDENCE).magnitude == pytest.approx(0.1, abs=1e-3)
+    assert result.check(ASSIMILATION_CARBON_DEPENDENCE)
+
+
+def test_eq42() -> None:
+    """Check mesophyll_conductance()."""
+    # All values taken from the table on pages 88-89
+    result = mesophyll_conductance(
+        Vcmax=Q_(98, MICROMOLE_FLUX),
+        Gamma_star=Q_(31, MICROBAR),
+        Kc=Q_(460, MICROBAR),
+        O=Q_(210, MILLIBAR),
+        Ko=Q_(330, MILLIBAR),
+    )
+
+    assert result.to(ASSIMILATION_CARBON_DEPENDENCE).magnitude == pytest.approx(0.125, abs=1e-3)
+    assert result.check(ASSIMILATION_CARBON_DEPENDENCE)
