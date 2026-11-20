@@ -5,7 +5,8 @@ from farquhar.units import PHOTONS_PER_CARBOXYLATION, Q_
 
 # Equation 37
 def quantum_yield(*, phi: Quantity, f: Quantity) -> Quantity:
-    """Equation 37, Farquhar et al. (1980): dA/dI as I -> 0.
+    """
+    Equation 37, Farquhar et al. (1980): dA/dI as I -> 0.
 
     Initial slope of the relationship between assimilation rate (A) and irradiance (I). Eight photons are required per
     molecule of CO2 fixed, hence the units of 'photons per carboxylation'.
