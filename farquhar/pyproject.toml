@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "farquhar"
+version = "0.1.0"
+description = "Python implementation of Farquhar, von Caemmerer & Berry (1980)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pint",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+include = ["farquhar*"]
+exclude = ["farquhar.tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["farquhar/tests"]
+pythonpath = ["."]
+addopts = "--cov=farquhar --cov-report=html --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+omit = ["*/tests/*"]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]
