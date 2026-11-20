@@ -102,14 +102,29 @@ def test_eq16_with_all_four_values(standard_limits: AssimilationLimitsChloroplas
         )
 
 
-def test_eq16_with_three_values(standard_limits: AssimilationLimitsChloroplast) -> None:
-    """Check turnover_ratio() returns final value when three are given."""
-    result = turnover_ratio(
-        Vomax=Q_(20.58, MICROMOLE_FLUX), Vcmax=None, kc=standard_limits.kc, ko=standard_limits.ko
-    )
+# Denoting everything used in equation 16 allows us to check ALL missing values
+FULL_TURNOVER_VALUES = {
+    "Vomax": Q_(20.58, MICROMOLE_FLUX),
+    "Vcmax": Q_(98, MICROMOLE_FLUX),
+    "kc": Q_(2.5, PER_SECOND),
+    "ko": Q_(0.525, PER_SECOND),
+}
 
-    assert result.Vcmax.to(MICROMOLE_FLUX).magnitude == pytest.approx(98, abs=0.01)
-    assert result.Vcmax.check(MICROMOLE_FLUX)
+@pytest.mark.parametrize("missing", list(FULL_TURNOVER_VALUES))
+def test_eq16_solves_for_missing_value(missing: str) -> None:
+    """Check turnover_ratio() recovers whichever one of the four values is omitted."""
+    inputs = {
+        name: (None if name == missing else value)
+        for name, value in FULL_TURNOVER_VALUES.items()
+    }
+
+    result = turnover_ratio(**inputs)
+
+    expected = FULL_TURNOVER_VALUES[missing]
+    solved = getattr(result, missing)
+
+    assert solved.to(expected.units).magnitude == pytest.approx(expected.magnitude, rel=1e-6)
+    assert solved.dimensionality == expected.dimensionality
 
 
 def test_eq16_raises_exception_with_fewer_than_three_values(standard_limits: AssimilationLimitsChloroplast) -> None:
