@@ -20,20 +20,20 @@ def co2_compensation_point_no_dark_respiration(
         *, Kc: Quantity, O: Quantity, ko: Quantity, Ko: Quantity, kc: Quantity
 ) -> Quantity:
     """Equation 38, Farquhar et al. (1980)."""
-    Gamma_prime = (Kc * O * ko) / (2 * Ko * kc)
+    Gamma_star = (Kc * O * ko) / (2 * Ko * kc)
 
-    return Gamma_prime
+    return Gamma_star
 
 
 # Equation 39
 def co2_compensation_point(
-        *, Gamma_prime: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity, Rd: Quantity, Vcmax: Quantity
+        *, Gamma_star: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity, Rd: Quantity, Vcmax: Quantity
 ) -> Quantity:
     """Equation 39, Farquhar et al. (1980)."""
     # Comes up twice, so might as well compute it once
     Rd_over_Vcmax = Rd / Vcmax
 
-    numerator = Gamma_prime + ((Kc * (1 + (O / Ko))) * Rd_over_Vcmax)
+    numerator = Gamma_star + ((Kc * (1 + (O / Ko))) * Rd_over_Vcmax)
     denominator = 1 - Rd_over_Vcmax
 
     Gamma = numerator / denominator
@@ -43,10 +43,10 @@ def co2_compensation_point(
 
 # Equation 40
 def rate_of_assimilation_at_saturated_ribulose_bisphosphate(
-        *, Vcmax: Quantity, C: Quantity, Gamma_prime: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity, Rd: Quantity
+        *, Vcmax: Quantity, C: Quantity, Gamma_star: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity, Rd: Quantity
 ) -> Quantity:
     """Equation 40, Farquhar et al. (1980)."""
-    numerator = C - Gamma_prime
+    numerator = C - Gamma_star
     denominator = C + (Kc * (1 + (O / Ko)))
 
     A = (Vcmax * (numerator / denominator)) - Rd
@@ -56,10 +56,10 @@ def rate_of_assimilation_at_saturated_ribulose_bisphosphate(
 
 # Equation 41
 def dependence_of_assimilation_rate_on_intercellular_CO2(
-        Vcmax: Quantity, Gamma_prime: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity, C: Quantity
+        Vcmax: Quantity, Gamma_star: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity, C: Quantity
 ) -> Quantity:
     """Equation 41, Farquhar et al. (1980)."""
-    numerator = Gamma_prime + (Kc * (1 + (O / Ko)))
+    numerator = Gamma_star + (Kc * (1 + (O / Ko)))
     denominator = (C + (Kc * (1 + (O / Ko)))) ** 2
 
     dependence = Vcmax * (numerator / denominator)
@@ -69,9 +69,9 @@ def dependence_of_assimilation_rate_on_intercellular_CO2(
 
 # Equation 42
 def mesophyll_conductance(
-        *, Vcmax: Quantity, Gamma_prime: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity
+        *, Vcmax: Quantity, Gamma_star: Quantity, Kc: Quantity, O: Quantity, Ko: Quantity
 ) -> Quantity:
     """Equation 42, Farquhar et al. (1980)."""
-    mesophyll_conductance_value = Vcmax / (Gamma_prime + (Kc * (1 + (O / Ko))))
+    mesophyll_conductance_value = Vcmax / (Gamma_star + (Kc * (1 + (O / Ko))))
 
     return mesophyll_conductance_value
