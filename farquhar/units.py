@@ -44,6 +44,8 @@ MICROMOLE_FLUX = MICROMOLE / METER ** 2 / SECOND
 MICROMOLE_PER_GRAM_OF_CHLOROPHYLL = MICROMOLE / ureg.gram_chlorophyll
 MICROMOLE_PHOTON_FLUX = ureg.micromole_photons / METER ** 2 / SECOND
 PER_SECOND = SECOND ** -1
+PHOTONS_PER_CARBOXYLATION = ureg.micromole_photons / ureg.micromole
+QUANTUM_YIELD = ureg.micromole / ureg.micromole_photons
 
 # Semantic aliases for readability in parameters.py
 ACTIVATION_ENERGY = ENERGY_PER_MOLE
