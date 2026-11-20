@@ -44,14 +44,19 @@ the one provided on pages 88-89 is ordered according to which equations feature 
 | $T$          | K                                          | Temperature (in Kelvin)                                                   | 35-36                                |
 | $E$          | J mol<sup>-1</sup>                         | Activation energy                                                         | 35-36                                |
 | $R_u$        | J K<sup>-1</sup> mol<sup>-1</sup>          | Universal gas constant (denoted in paper as <u>R</u>)                     | 35-36                                |
+| $j_{max}$    | μEq g Chl<sup>-1</sup> s<sup>-1</sup>      | Light-saturated potential rate of electron transport                      | 36                                   |
 | $S$          | J K<sup>-1</sup> mol<sup>-1</sup>          | Thermodynamic constant<sup>‡</sup>                                        | 36                                   |
 | $H$          | J mol<sup>-1</sup>                         | Thermodynamic constant<sup>‡</sup>                                        | 36                                   |
 | $Γ_*$        | μbar                                       | CO<sub>2</sub> compensation point without dark respiration                | 38-42                                |
 | $Γ$          | μbar                                       | CO<sub>2</sub> compensation point                                         | 39                                   |       
+| $J_{max}$    | μEq m<sup>-2</sup> s<sup>-1</sup>          | Light-saturated potential rate of electron transport (on area basis)      | Unused<sup>§</sup>                   |
+| $ρ$          | g m<sup>-2</sup>                           | Superficial density of chlorophyll                                        | Unused<sup>§</sup>                   |
 
 \* Neither units nor 'standard values' are provided for RuBisCo kinetics ($R$, $K'_r$) in the paper; these units are taken from *von Caemmerer S (2000)*.<br>
 <sup>†</sup> $k'_c$ is the fixed turnover number of the enzyme ($k_c$) adjusted by the CO<sub>2</sub>/O<sub>2</sub> competitive inhibition term used in equations 2 and 9.  
-<sup>‡</sup> Values in paper taken from *Nolan and Smillie (1976)*.
+<sup>‡</sup> Values in paper taken from *Nolan and Smillie (1976)*.<br>
+<sup>§</sup> These values were not directly used in any of the equations presented, but rather were part of either identities or limits that scope other equations.
+That is not to stay that these are not important! Rho specifically is the bridge between the chlorophyll and leaf bases. 
 
 <h2>References</h2>
 [1] Farquhar, GD, von Caemmerer, S, Berry, JA (1980). A biochemical model of photosynthetic CO2 assimilation in leaves of C3 species. *Planta*, **149**(1): 78–90<br>
