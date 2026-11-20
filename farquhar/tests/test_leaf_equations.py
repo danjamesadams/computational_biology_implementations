@@ -159,7 +159,3 @@ def test_eq11(standard_limits: AssimilationLimitsLeaf) -> None:
     result = carboxylation_rate_as_min_of_RuBP_or_ETC(Wc=RuBP_saturation, Jprime=electron_transport_chain_limit)
 
     assert result == pytest.approx(22.94, abs=0.01)
-
-
-if __name__ == '__main__':
-    pytest.main([__file__])
