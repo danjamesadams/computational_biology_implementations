@@ -11,7 +11,7 @@ from farquhar.units import *
     [(0, 210), (10, 200), (20, 190), (50, 170)],
 )
 def test_eqA2(Z: int, expected_J: float) -> None:
-    """Check irradiance_dependence_of_potential_electron_transport() with the four values of Z shown in figure 11."""
+    """Check irradiance_dependence_of_potential_electron_transport() with the four values of Z shown in Figure 11."""
     result = irradiance_dependence_of_potential_electron_transport(
         f=Q_(0.23, DIMENSIONLESS),
         I=Q_(1000, MICROMOLE_PHOTON_FLUX),
