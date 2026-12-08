@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from numpy import isclose, exp
+from numpy import exp, isclose, minimum
 
 from pint import Quantity
 
@@ -26,7 +26,7 @@ def turnover_number_at_carboxylation_site(c: AssimilationLimitsChloroplast) -> Q
 # Equation 14
 def carboxylation_rate_as_minimum(*, kprimec: Quantity, c: AssimilationLimitsChloroplast) -> Quantity:
     """Equation 14, Farquhar et al. (1980)"""
-    vc = min(kprimec * c.Rt, kprimec * c.Et)
+    vc = minimum(kprimec * c.Rt, kprimec * c.Et)
 
     return vc
 
