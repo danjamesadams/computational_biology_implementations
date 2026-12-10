@@ -27,6 +27,7 @@ MICROMOLAR = ureg.micromolar
 BAR = ureg.bar
 MICROBAR = ureg.microbar
 MILLIBAR = ureg.millibar
+MILLILITRE = ureg.milliliter
 
 # Custom units
 ureg.define("electron_equivalent = [electron_transport]")
@@ -38,6 +39,7 @@ ELECTRON_FLUX_AREA = ureg.microelectron_equivalent / METER ** 2 / SECOND
 ELECTRON_FLUX_PER_GRAM_CHLOROPHYLL = ureg.microelectron_equivalent / ureg.gram_chlorophyll / SECOND
 ELECTRONS_PER_CARBOXYLATION = ureg.microelectron_equivalent / ureg.micromole
 ENERGY_PER_MOLE = JOULE / MOLE
+GRAMS_PER_SQUARED_METRE = GRAM / METER ** 2
 JOULE_PER_KELVIN_PER_MOLE = JOULE / KELVIN / MOLE
 MICROMOLE_CHLOROPHYLL_FLUX = MICROMOLE / ureg.gram_chlorophyll / SECOND
 MICROMOLE_FLUX = MICROMOLE / METER ** 2 / SECOND
