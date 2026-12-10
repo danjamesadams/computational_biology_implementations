@@ -1,3 +1,4 @@
+from numpy import minimum
 from pint import Quantity
 
 from farquhar.units import ELECTRON_FLUX_AREA, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL, MILLILITRE, Q_, ureg
@@ -33,7 +34,7 @@ def irradiance_dependence_of_potential_electron_transport(
     negative = (-b - sqrt_discriminant) / 2
     positive = (-b + sqrt_discriminant) / 2
 
-    J = min(negative, positive)
+    J = minimum(negative, positive)
 
     return J
 
