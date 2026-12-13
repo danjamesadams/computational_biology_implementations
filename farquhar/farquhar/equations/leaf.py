@@ -1,3 +1,4 @@
+from numpy import minimum
 from pint import Quantity
 
 from farquhar.parameters import AssimilationLimitsLeaf
@@ -88,6 +89,6 @@ def maximum_carboxylation_rate_by_electron_transport(*, f: Quantity, I: Quantity
 # Equation 11
 def carboxylation_rate_as_min_of_RuBP_or_ETC(*, Wc: Quantity, Jprime: Quantity) -> Quantity:
     """Equation 11, Farquhar et al. (1980)"""
-    Vc = min(Wc.magnitude, Jprime.magnitude)
+    Vc = minimum(Wc.magnitude, Jprime.magnitude)
 
     return Vc

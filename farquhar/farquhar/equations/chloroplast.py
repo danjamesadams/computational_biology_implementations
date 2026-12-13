@@ -34,7 +34,7 @@ def carboxylation_rate_as_minimum(*, kprimec: Quantity, c: AssimilationLimitsChl
 # Equation 15
 def maximum_carboxylation_rate_at_saturating_pCO2(c: AssimilationLimitsChloroplast) -> Quantity:
     """Equation 15, Farquhar et al. (1980)"""
-    vcmax = min(c.kc * c.Rt, c.kc * c.Et)
+    vcmax = minimum(c.kc * c.Rt, c.kc * c.Et)
 
     return vcmax
 
@@ -290,7 +290,7 @@ def carboxylation_rate_from_RuBP_pool_balance(*, jprime: Quantity, mprime: Quant
     negative = (-b - sqrt_discriminant) / 2
     positive = (-b + sqrt_discriminant) / 2
 
-    vc = min(negative, positive)
+    vc = minimum(negative, positive)
 
     return vc
 
@@ -319,7 +319,7 @@ def carboxylation_rate_at_perfect_coupling(*, jprime: Quantity, p: Quantity) -> 
     negative = (-b - sqrt_discriminant) / 2
     positive = (-b + sqrt_discriminant) / 2
 
-    vc = min(negative, positive)
+    vc = minimum(negative, positive)
 
     return vc
 
