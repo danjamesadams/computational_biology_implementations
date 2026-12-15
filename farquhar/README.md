@@ -27,6 +27,10 @@ An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This mode
 
 The notebooks use the implemented model rather than re-deriving it. Each addresses one question:
 
+# PART ABOUT HOW Z WAS SO FUCKY BUT WE HAVE REASONABLE EVIDENCE FOR TREATING IT HOW WE HAVE:
+* a fit to the printed curves, the fixed-Z version failing at cold temperatures, and the paper's own framing of Z and K′r as analogous curvature parameters (which, written dimensionlessly, are Z/J_max and K′r/E_t). I'd still call it an inference and not something the paper states.
+^ the above is espesh for Figs 4 and 5 (and mayvbe 11, check)
+
 1. **A–C<sub>i</sub> curves** [`notebooks/...`]: reproduces the classic response and shows where Rubisco and RuBP-regeneration limitation bind.
 2. **Light response** [`notebooks/...`]: assimilation against irradiance and the quantum-yield slope (eq 37).
 3. **Temperature and model failure** [`notebooks/...`]: extends the model beyond the physiological range to show what it does not capture, such as thermal inactivation of Rubisco.
@@ -82,16 +86,15 @@ The table below is adapted from the paper's own table on pages 88–89 and lists
 | $H$          | J mol<sup>-1</sup>                         | Thermodynamic constant<sup>‡</sup>                                        | 36                                   |
 | $Γ_*$        | μbar                                       | CO<sub>2</sub> compensation point without dark respiration                | 38-42                                |
 | $Γ$          | μbar                                       | CO<sub>2</sub> compensation point                                         | 39                                   |       
-| $J_{max}$    | μEq m<sup>-2</sup> s<sup>-1</sup>          | Light-saturated potential rate of electron transport (on area basis)      | Unused<sup>§</sup>                   |
-| $ρ$          | g m<sup>-2</sup>                           | Superficial density of chlorophyll                                        | Unused<sup>§</sup>                   |
-| $Z$          |
+| $J_{max}$    | μEq m<sup>-2</sup> s<sup>-1</sup>          | Light-saturated potential rate of electron transport (on area basis)      | A1-A2                                |
+| $ρ$          | g m<sup>-2</sup>                           | Superficial density of chlorophyll                                        | Not directly used<sup>§</sup>        |
+| $Z$          | μEq m<sup>-2</sup> s<sup>-1</sup>          | Curvature parameter                                                       | A2                                   |
 
 ### Notes
 \* Neither units nor 'standard values' are provided for RuBisCo kinetics ($R$, $K'_r$) in the paper; these units are taken from *von Caemmerer S (2000)*.<br>
 <sup>†</sup> $k'_c$ is the fixed turnover number of the enzyme ($k_c$) adjusted by the CO<sub>2</sub>/O<sub>2</sub> competitive inhibition term used in equations 2 and 9.  
 <sup>‡</sup> Values in paper taken from *Nolan and Smillie (1976)*.<br>
-<sup>§</sup> These values were not directly used in any of the equations presented, but rather were part of either identities or limits that scope other equations.
-That is not to stay that these are not important! Rho specifically is the bridge between the chlorophyll and leaf bases. 
+<sup>§</sup> Though $ρ$ is not directly used in any equation, it is used whenever converting between chlorophyll and leaf.
 
 ## References
 [1] Farquhar, GD, von Caemmerer, S, Berry, JA (1980). A biochemical model of photosynthetic CO2 assimilation in leaves of C3 species. *Planta*, **149**(1): 78–90<br>
