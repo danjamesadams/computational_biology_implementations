@@ -2,38 +2,14 @@
 
 An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This model explains the shape of the A–C<sub>i</sub> curve and all 42 equations in the paper are implemented and tested. I made use of [Pint](https://pint.readthedocs.io) to add unit checking to the tests, adding an extra level of robustness.
 
+## Repo still under construction - start by looking at [this Jupyter notebook](./notebooks/paper_figures.ipynb).
+
 ## Table of Contents
 
-- [My Approach](#My-Approach)
-- [Notebooks](#Notebooks)
 - [Parameters](#Parameters)
   - [Notes](#Notes)
 - [References](#References)
 
-## My Approach
-
-**Faithful transcription first.**<br>Each numbered equation is its own function whose arguments and output use the paper's symbols and units, so any line of code can be traced back to the page. Equations are grouped to follow the paper's three sections: limitations to the rate of assimilation, integrating the rate-limiting processes at the chloroplast level, and extension from the chloroplast to the leaf.
-
-**Units as a correctness check.**<br>Every quantity carries units, and I treated unit errors as bugs to understand rather than annoyances to suppress. This caught several real problems. Stoichiometric coefficients (such as the 4 in 4 + 4φ) turned out to carry units of their own, and the paper's µmol of photons and µEq of electrons are separate dimensions linked by the Stark–Einstein relationship, which I encoded as an explicit Pint context so the conversion is visible and tested.
-
-**Tests as validation.**<br>I wrote tests alongside each equation and checked them against values in the paper's tables, plus limits and relationships that follow from the maths (e.g. eq 37 against a finite-difference slope of the assimilation pipeline, and eq 35 against the paper's Q<sub>10</sub> values). Coverage is 100% by line and branch, but coverage shows which code ran, so the checks above are the more important evidence.
-
-**Documented judgment calls.**<br>Where the paper was silent or ambiguous, I recorded the decision rather than hiding it:
-- R and K′<sub>r</sub> have no values or units in the paper. K′<sub>r</sub> is taken from von Caemmerer (2000) and R is an explicitly chosen placeholder.
-- Eq 23 only describes an asymptotic relationship and has no worked numerical example, so it is tested through its limits.
-- Eq 36's temperature response only reproduces the paper's own value (467 at 25 °C) once eq 35's Arrhenius term is used. [Add one line on how you found this.]
-
-## Notebooks
-
-The notebooks use the implemented model rather than re-deriving it. Each addresses one question:
-
-# PART ABOUT HOW Z WAS SO FUCKY BUT WE HAVE REASONABLE EVIDENCE FOR TREATING IT HOW WE HAVE:
-* a fit to the printed curves, the fixed-Z version failing at cold temperatures, and the paper's own framing of Z and K′r as analogous curvature parameters (which, written dimensionlessly, are Z/J_max and K′r/E_t). I'd still call it an inference and not something the paper states.
-^ the above is espesh for Figs 4 and 5 (and mayvbe 11, check)
-
-1. **A–C<sub>i</sub> curves** [`notebooks/...`]: reproduces the classic response and shows where Rubisco and RuBP-regeneration limitation bind.
-2. **Light response** [`notebooks/...`]: assimilation against irradiance and the quantum-yield slope (eq 37).
-3. **Temperature and model failure** [`notebooks/...`]: extends the model beyond the physiological range to show what it does not capture, such as thermal inactivation of Rubisco.
 
 ## Parameters
 
