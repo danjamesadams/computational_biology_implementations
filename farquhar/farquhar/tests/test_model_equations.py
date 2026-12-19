@@ -17,10 +17,10 @@ def test_eq37(phi: float, f: float, expected: float) -> None:
     """
     Check quantum_yield() with four different scenarios:
 
-    φ = 0, f = 0 gives 1/8 = 0.125 - the theoretical maximum quantum yield (eight photons per molecule of CO2).
-    φ = 2 gives zero, because Vc - 0.5 * Vo = 0 and photorespiration cancels all net carbon gain.
+    Φ = 0, f = 0 gives 1/8 = 0.125 - the theoretical maximum quantum yield (eight photons per molecule of CO2).
+    Φ = 2 gives zero, because Vc - 0.5 * Vo = 0 and photorespiration cancels all net carbon gain.
     f = 1 gives zero, because no light is usable.
-    A mid-range case: φ = 0.27, f = 0.23 gives 0.865 / 10.16 × 0.77 ≈ 0.0656.
+    A mid-range case: Φ = 0.27, f = 0.23 gives 0.865 / 10.16 × 0.77 ≈ 0.0656.
     """
     result = quantum_yield(phi=Q_(phi, DIMENSIONLESS), f=Q_(f, DIMENSIONLESS))
 
