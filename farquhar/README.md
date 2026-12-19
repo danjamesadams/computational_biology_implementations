@@ -16,9 +16,8 @@ An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This mode
 The table below is adapted from the paper's own table on pages 88–89 and lists every symbol with its units, a short description, and the equations it appears in. I used it while implementing to keep units and meanings consistent. Note that:
 
 - A lowercase symbol (e.g. *v*<sub>c</sub>, *j*) is on a chlorophyll basis, and a capital (e.g. *V*<sub>c</sub>, *J*) is on a leaf-area basis.
-- A symbol can be an input to one equation and an output of another, so the table does not say which is which. [Link the equation-level input/output table here.]
-- Symbols marked "Unused" do not appear directly in any equation but define identities or limits that scope other equations.
-- 
+- A symbol can be an input to one equation and an output of another - the table below just lists whether a symbol is involved in an equation. It could actually be a useful exercise for this type of thing to have a graph-based implementation where each node is a parameter.
+
 | Symbol       | Units                                      | Description                                                                  | Equations                            |
 |--------------|--------------------------------------------|------------------------------------------------------------------------------|--------------------------------------|
 | $A$          | μmol m<sup>-2</sup> s<sup>-1</sup>         | Net rate of CO<sub>2</sub> assimilation                                      | 1, 37, 40-42                         |
