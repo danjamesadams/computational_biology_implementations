@@ -4,12 +4,14 @@ An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This mode
 
 ## Repo still under construction - start by looking at [this Jupyter notebook](farquhar/notebooks/paper_figures.ipynb).
 
+
 ## Table of Contents
 
-- [Parameters](#Parameters)
-  - [Notes](#Notes)
-- [References](#References)
-
+- [Parameters](#parameters)
+- [Further Development](#further-development)
+- [References](#references)
+<br>
+<br>
 
 ## Parameters
 
@@ -65,11 +67,30 @@ The table below is adapted from the paper's own table on pages 88–89 and lists
 | $ρ$          | g m<sup>-2</sup>                           | Superficial density of chlorophyll                                           | Not directly used<sup>§</sup>        |
 | $Z$          | μEq m<sup>-2</sup> s<sup>-1</sup>          | Curvature parameter                                                          | A2                                   |
 
-### Notes
 \* Neither units nor 'standard values' are provided for RuBisCo kinetics ($R$, $K'_r$) in the paper; these units are taken from *von Caemmerer S (2000)*.<br>
 <sup>†</sup> $k'_c$ is the fixed turnover number of the enzyme ($k_c$) adjusted by the CO<sub>2</sub>/O<sub>2</sub> competitive inhibition term used in equations 2 and 9.  
 <sup>‡</sup> Values in paper taken from *Nolan and Smillie (1976)*.<br>
 <sup>§</sup> Though $ρ$ is not directly used in any equation, it is used whenever converting between chlorophyll and leaf.
+<br>
+<br>
+
+## Further Development
+Below is a list of improvements and future work that could be implemented to improve the repo.
+* **Implementation of the remaining appendix equations**: currently only A2 and A3 are coded up due to their use in recreating figures. 
+
+* **Removal or rework of [*AssimilationLimitsLeaf* and *AssimilationLimitsChloroplast* dataclasses](farquhar/farquhar/parameters.py)**: I thought these two helper classes would be useful early on in development; they did save me constantly typing out the same variables but they also require many instantiations where some variables go unused.
+
+* **Implementation of Michaelis-Menten equation for competitive inhibition element**: the paper makes frequent use of the Michaelis-Menten model (shown below with carboxylation example) for modelling enzyme kinetics. This is a highly repeated code segment that could be easily swapped out for a helper function to improve readability.
+$$
+\begin{aligned}
+V_0 &= \frac{V_{max}[S]}{K^{app}_{m}+ [S]} && \text{where} &&K^{app}_{m} = K_m(1 + \frac{[I]}{K_I}) \\[1em]
+V_c &= V_{c_{max}} \cdot \frac{C}{C +K_c(1+O/K_o)} && \text{e.g.} \\
+\end{aligned}
+$$
+
+* **Extension to C<sub>4</sub> plants**: something like von Caammerer (2021) would be a good place to start with this!
+<br>
+<br>
 
 ## References
 [1] Farquhar, GD, von Caemmerer, S, Berry, JA (1980). A biochemical model of photosynthetic CO2 assimilation in leaves of C<sub>3</sub> species. *Planta*, **149**(1): 78–90<br>
