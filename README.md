@@ -40,7 +40,7 @@ The table below is adapted from the paper's own table on pages 88–89 and lists
 | $I$          | μmol photons m<sup>-2</sup> s<sup>-1</sup> | Irradiance (absorbed photon flux)                                            | 8, 37                                |
 | $W_c$        | μmol m<sup>-2</sup> s<sup>-1</sup>         | Rate of carboxylation (limited by RuBP saturation)                           | 9, 11                                |
 | $J'$         | μEq m<sup>-2</sup> s<sup>-1</sup>          | Electron transport limit on carboxylation rate, given $\phi$ (on area basis) | 10-11                                |
-| $v_c$        | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Rate of carboxylation at enzyme concentrations found *in vivo*               | 12, 14, 17-18, 22-24, 30, 34         |
+| $v_c$        | μmol g Chl<sup>-1</sup> s<sup>-1</sup>     | Rate of carboxylation at enzyme concentrations found *in vivo*               | 12, 14, 18, 22-24, 30, 34            |
 | $k'_c$       | s<sup>-1</sup>                             | Scaled<sup>†</sup> turnover number of the carboxylase site                   | 12-14, 31, 34                        |
 | $R_t$        | μmol g Chl<sup>-1</sup>                    | Total concentration (free **and** bound) of RuBP                             | 12, 14, 19, 26-27                    |
 | $k_c$        | s<sup>-1</sup>                             | Turnover number of the carboxylase site                                      | 13, 15-17, 38                        |
