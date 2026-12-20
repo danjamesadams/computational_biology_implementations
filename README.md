@@ -81,12 +81,12 @@ Below is a list of improvements and future work that could be implemented to imp
 * **Removal or rework of [*AssimilationLimitsLeaf* and *AssimilationLimitsChloroplast* dataclasses](farquhar/farquhar/parameters.py)**: I thought these two helper classes would be useful early on in development; they did save me constantly typing out the same variables but they also require many instantiations where some variables go unused.
 
 * **Implementation of Michaelis-Menten equation for competitive inhibition element**: the paper makes frequent use of the Michaelis-Menten model (shown below with carboxylation example) for modelling enzyme kinetics. This is a highly repeated code segment that could be easily swapped out for a helper function to improve readability.
-$$
+```math
 \begin{aligned}
-V_0 &= \frac{V_{max}[S]}{K^{app}_{m}+ [S]} && \text{where} &&K^{app}_{m} = K_m(1 + \frac{[I]}{K_I}) \\[1em]
-V_c &= V_{c_{max}} \cdot \frac{C}{C +K_c(1+O/K_o)} && \text{e.g.} \\
+V_0 &= \frac{V_{max}[S]}{K^{app}_{m} + [S]} && \text{where} && K^{app}_{m} = K_m(1 + \frac{[I]}{K_I}) \\[1em]
+V_c &= V_{c_{max}} \cdot \frac{C}{C + K_c(1 + O/K_o)} && \text{e.g.}
 \end{aligned}
-$$
+```
 
 * **Extension to C<sub>4</sub> plants**: something like von Caammerer (2021) would be a good place to start with this!
 <br>
