@@ -78,6 +78,8 @@ The table below is adapted from the paper's own table on pages 88–89 and lists
 Below is a list of improvements and future work that could be implemented to improve the repo.
 * **Implementation of the remaining appendix equations**: currently only A2 and A3 are coded up due to their use in recreating figures. 
 
+* **Use of sympy or other equation library**: allowing every equation to be rearranged to return different values given different inputs would make this far more usable.
+
 * **Removal or rework of [*AssimilationLimitsLeaf* and *AssimilationLimitsChloroplast* dataclasses](farquhar/farquhar/parameters.py)**: I thought these two helper classes would be useful early on in development; they did save me constantly typing out the same variables but they also require many instantiations where some variables go unused.
 
 * **Implementation of Michaelis-Menten equation for competitive inhibition element**: the paper makes frequent use of the Michaelis-Menten model (shown below with carboxylation example) for modelling enzyme kinetics. This is a highly repeated code segment that could be easily swapped out for a helper function to improve readability.
