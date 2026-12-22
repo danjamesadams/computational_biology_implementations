@@ -78,6 +78,8 @@ The table below is adapted from the paper's own table on pages 88–89 and lists
 Below is a list of improvements and future work that could be implemented to improve the repo.
 * **Implementation of the remaining appendix equations**: currently only A2 and A3 are coded up due to their use in recreating figures. 
 
+* **Implementation of variant equations**: Some equations have alternate algebraic equivalents carried in the paper text but not numbered as specific equations (e.g. Equation 1 on p84). These are often used in the figure recreations and would be good to have coded up and tested, rather than just appearing in the figure recreation like at present.
+
 * **Use of sympy or other equation library**: allowing every equation to be rearranged to return different values given different inputs would make this far more usable.
 
 * **Removal or rework of [*AssimilationLimitsLeaf* and *AssimilationLimitsChloroplast* dataclasses](farquhar/farquhar/parameters.py)**: I thought these two helper classes would be useful early on in development; they did save me constantly typing out the same variables but they also require many instantiations where some variables go unused.
