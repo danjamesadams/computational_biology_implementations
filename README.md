@@ -1,23 +1,30 @@
 # A Biochemical Model of Photosynthetic CO<sub>2</sub> Assimilation in Leaves of C<sub>3</sub> Species
 
-An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This model explains the shape of the A–C<sub>i</sub> curve and all 42 equations in the paper are implemented and tested. I made use of [Pint](https://pint.readthedocs.io) to add unit checking to the tests, adding an extra level of robustness.
-
-## Repo still under construction - start by looking at [this Jupyter notebook](farquhar/notebooks/paper_figures.ipynb).
-
+An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This model explains the shape of the A–C<sub>i</sub> curve and all 42 (plus two appendix) equations in the paper are implemented and tested. I made use of [Pint](https://pint.readthedocs.io) to add unit checking to the tests, adding an extra level of robustness.
+<br>
+<br>
 
 ## Table of Contents
 
+- [Notebooks]()
 - [Parameters](#parameters)
 - [Further Development](#further-development)
 - [References](#references)
 <br>
 <br>
 
+## Notebooks
+This repository project leans on the verification of my implementations through recreating the figures presented in the paper.
+A notebook containing the code used, output figures and associated notes can be found [here](farquhar/notebooks/paper_figures.ipynb). 
+This is best viewed in dark mode (some of the figures explicitly use white lines) and so a [pre-formatted PDF copy](farquhar/notebooks/paper_figures.pdf) (without the code lines) is also provided.
+<br>
+<br>
+
 ## Parameters
 
-The table below is adapted from the paper's own table on pages 88–89 and lists every symbol with its units, a short description, and the equations it appears in. I used it while implementing to keep units and meanings consistent. Note that:
+The table below is adapted from the paper's own table on pages 88–89 and lists every symbol with its units, a short description and the equations it appears in. I used it while implementing to keep units and meanings consistent. Note that:
 
-- A lowercase symbol (e.g. $v_c$, $j$) is on a chlorophyll basis, and a capital (e.g. $V_c$, $J$) is on a leaf-area basis.
+- A lowercase symbol (e.g. $v_c$, $j$) is on a chlorophyll basis and a capital (e.g. $V_c$, $J$) is on a leaf-area basis.
 - A symbol can be an input to one equation and an output of another - the table below just lists whether a symbol is involved in an equation. It could actually be a useful exercise for this type of thing to have a graph-based implementation where each node is a parameter.
 
 | Symbol       | Units                                      | Description                                                                  | Equations                            |
