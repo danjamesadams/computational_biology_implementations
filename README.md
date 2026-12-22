@@ -1,3 +1,6 @@
+[![tests](https://github.com/danjamesadams/python_farquhar/actions/workflows/tests.yml/badge.svg)](https://github.com/<user>/<repo>/actions/workflows/tests.yml)
+[![coverage](https://danjamesadams.github.io/python_farquhar/coverage.svg)](https://danjamesadams.github.io/python_farquhar/)
+
 # A Biochemical Model of Photosynthetic CO<sub>2</sub> Assimilation in Leaves of C<sub>3</sub> Species
 
 An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This model explains the shape of the A–C<sub>i</sub> curve and all 42 (plus two appendix) equations in the paper are implemented and tested. I made use of [Pint](https://pint.readthedocs.io) to add unit checking to the tests, adding an extra level of robustness.
