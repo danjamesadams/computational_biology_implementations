@@ -93,3 +93,22 @@ def test_eqA3(Rt, expected_vc) -> None:
 
     assert result.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(expected_vc, rel=1E-2)
     assert result.check(MICROMOLE_CHLOROPHYLL_FLUX)
+
+
+def test_eqA3_accepts_Kprimer_in_either_unit() -> None:
+    """Check that K'r passed in as either acceptable format gives the same result."""
+    common = dict(
+        kprimec=Q_(0.585, PER_SECOND),
+        Et=Q_(87, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+        Rt=Q_(87, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL),
+    )
+
+    from_concentration = {**common, "Kprimer": Q_(20, MICROMOLAR)}
+    from_per_chlorophyll = {**common, "Kprimer": Q_(0.5, MICROMOLE_PER_GRAM_OF_CHLOROPHYLL)}
+
+    result_chlorophyll = relationship_between_carboxylase_rate_and_RuBP_concentration(**from_per_chlorophyll)
+    result_concentration = relationship_between_carboxylase_rate_and_RuBP_concentration(**from_concentration)
+
+    assert result_chlorophyll.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude == pytest.approx(
+        result_concentration.to(MICROMOLE_CHLOROPHYLL_FLUX).magnitude
+    )
