@@ -6,7 +6,7 @@ An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This mode
 
 ## Table of Contents
 
-- [Notebooks]()
+- [Notebooks](#notebooks)
 - [Parameters](#parameters)
 - [Further Development](#further-development)
 - [References](#references)
@@ -15,8 +15,8 @@ An implementation of Farquhar, von Caemmerer & Berry (1980) in Python. This mode
 
 ## Notebooks
 This repository project leans on the verification of my implementations through recreating the figures presented in the paper.
-A notebook containing the code used, output figures and associated notes can be found [here](farquhar/notebooks/paper_figures.ipynb). 
-This is best viewed in dark mode (some of the figures explicitly use white lines) and so a [pre-formatted PDF copy](farquhar/notebooks/paper_figures.pdf) (without the code lines) is also provided.
+A notebook containing the code used, output figures and associated notes can be found [here](notebooks/paper_figures.ipynb). 
+This is best viewed in dark mode (some of the figures explicitly use white lines) and so a [pre-formatted PDF copy](notebooks/paper_figures.pdf) (without the code lines) is also provided.
 <br>
 <br>
 
@@ -89,7 +89,7 @@ Below is a list of improvements and future work that could be implemented to imp
 
 * **Use of sympy or other equation library**: allowing every equation to be rearranged to return different values given different inputs would make this far more usable.
 
-* **Removal or rework of [*AssimilationLimitsLeaf* and *AssimilationLimitsChloroplast* dataclasses](farquhar/farquhar/parameters.py)**: I thought these two helper classes would be useful early on in development; they did save me constantly typing out the same variables but they also require many instantiations where some variables go unused.
+* **Removal or rework of [*AssimilationLimitsLeaf* and *AssimilationLimitsChloroplast* dataclasses](farquhar/parameters.py)**: I thought these two helper classes would be useful early on in development; they did save me constantly typing out the same variables but they also require many instantiations where some variables go unused.
 
 * **Implementation of Michaelis-Menten equation for competitive inhibition element**: the paper makes frequent use of the Michaelis-Menten model (shown below with carboxylation example) for modelling enzyme kinetics. This is a highly repeated code segment that could be easily swapped out for a helper function to improve readability.
 ```math
